@@ -156,8 +156,9 @@ window.PortfolioMouvements = (() => {
 
         // On cible tous les éléments qui doivent être révélés lors du scroll.
         document.querySelectorAll(
-          '.intro-section, .presentation, .parcours-colonnes > div, .competence-ligne, ' +
-          '.projet-apercu, .veille-apercu, .contact, .journal-article, .fiche-grille > section'
+          '.intro-section, .presentation, .parcours-colonnes > div, .alternance-carte, .competences-bloc, ' +
+          '.projet-apercu, .depots, .veille-carte, .citation, .contact, .journal-article, .fiche-grille > section, ' +
+          '.veille-bandeau, .veille-suivante'
         ).forEach((element) => observateur.observe(element));
       }
 

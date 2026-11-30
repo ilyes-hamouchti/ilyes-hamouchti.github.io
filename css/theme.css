@@ -1,23 +1,20 @@
 /* La palette nuit est définie dans style.css. Seules les couleurs changent. */
 :root[data-theme='jour'] {
   color-scheme: light;
-  --fond: #f4f7fb;
-  --surface: #e9eff6;
-  --surface-claire: #dfe8f2;
-  --texte: #172b40;
-  --texte-secondaire: #43586c;
-  --accent: #285886;
-  --bordure: #b7c7d8;
-  --accent-survol: #1d4165;
-  --texte-bouton: #f4f7fb;
+  --fond: #f3f6f1;
+  --surface: #e7ede3;
+  --surface-claire: #dce6d6;
+  --texte: #10200f;
+  --texte-secondaire: #3d4f3c;
+  --accent: #3f6b00;
+  --bordure: #b5c6ab;
+  --accent-survol: #2d4f00;
+  --texte-bouton: #f3f6f1;
   --note: #785019;
-  --orbite-trait: #8da4ba;
-  --orbite-interieur: #9cb3c8;
-  --orbite-planete: #e4edf6;
-  --orbite-contour: #6a8aaa;
-  --orbite-anneau: #456e94;
-  --orbite-etoile: #587d9e;
-  --orbite-satellite: #285886;
+  --glitch-1: #d6336c;
+  --glitch-2: #1c7ed6;
+  --terminal-fond: #0b120d;
+  --ombre: 0 18px 50px #10200f22;
 }
 
 .bouton-theme {

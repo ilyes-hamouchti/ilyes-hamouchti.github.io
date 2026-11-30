@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06090d">
   <meta name="description" content="Présentation du projet scolaire EYE’s.Contact, un site HTML et CSS pour une entreprise fictive.">
   <title>EYE’s.Contact — Ilyes Hamouchti</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <script src="js/theme.js?v=jour-nuit-1"></script>
-  <link rel="stylesheet" href="css/style.css?v=jour-nuit-1">
-  <link rel="stylesheet" href="css/animations.css?v=jour-nuit-1">
-  <link rel="stylesheet" href="css/theme.css?v=jour-nuit-1">
+  <script src="js/securite.js?v=terminal-1"></script>
+  <script src="js/theme.js?v=terminal-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=terminal-1">
+  <link rel="stylesheet" href="css/animations.css?v=terminal-1">
+  <link rel="stylesheet" href="css/theme.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
   <script src="js/vendor/react-portfolio.js" defer></script>
-  <script src="js/animations.js?v=jour-nuit-1" defer></script>
-  <script src="js/navigation.js?v=jour-nuit-1" defer></script>
+  <script src="js/animations.js?v=terminal-1" defer></script>
+  <script src="js/navigation.js?v=terminal-1" defer></script>
+  <script src="js/effets.js?v=terminal-1" defer></script>
 </head>
 <body>
   <a class="aller-contenu" href="#contenu">Aller au contenu</a>
@@ -28,7 +35,7 @@
         <li><a href="index.html#parcours">Parcours</a></li>
         <li><a href="index.html#competences">Compétences</a></li>
         <li><a href="index.html#projets">Projets</a></li>
-        <li><a href="veille.html">Veille</a></li>
+        <li><a href="veille.html">Veilles</a></li>
         <li><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>

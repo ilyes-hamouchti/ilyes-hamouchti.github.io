@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06090d">
+  <meta name="description" content="Veille technologique React : nouveautés stables et expérimentales, journal de lecture daté, lexique et sources officielles.">
+  <title>Veille n°1 · React — Ilyes Hamouchti</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="js/securite.js?v=terminal-1"></script>
+  <script src="js/theme.js?v=terminal-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=terminal-1">
+  <link rel="stylesheet" href="css/animations.css?v=terminal-1">
+  <link rel="stylesheet" href="css/theme.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
+  <script src="js/vendor/react-portfolio.js" defer></script>
+  <script src="js/animations.js?v=terminal-1" defer></script>
+  <script src="js/navigation.js?v=terminal-1" defer></script>
+  <script src="js/effets.js?v=terminal-1" defer></script>
+</head>
+<body class="veille-react">
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <nav class="navigation conteneur" aria-label="Navigation principale">
+      <a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a>
+      <div class="commandes-navigation">
+        <button class="bouton-mouvement" type="button" hidden aria-label="Mettre les animations en pause">Animations Ⅱ</button>
+        <button class="menu-bouton" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>Menu</button>
+      </div>
+      <ul class="liens-navigation" id="menu-principal">
+        <li><a href="index.html#a-propos">À propos</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="veille.html" aria-current="page">Veilles</a></li>
+        <li><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="conteneur" tabindex="-1">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="veille.html">← Toutes les veilles</a></nav>
+    <div class="veille-bandeau"><svg class="veille-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/></svg><p>Veille <strong>n°1 / 2</strong> · <strong>React</strong> · front-end · carnet ouvert le 16/09/2026</p></div>
+    <header class="page-intro"><p class="repere">Veille n°1 · Front-end</p><h1>React.<br>Les interfaces en composants.</h1><p>Suivre l’évolution de React, la bibliothèque JavaScript qui construit des interfaces à partir de composants réutilisables, et relier ses nouveautés à ce que j’apprends en BTS SIO.</p></header>
+
+    <section class="section" aria-labelledby="titre-sujet">
+      <div class="intro-section"><p class="repere">01 / Le sujet</p><h2 id="titre-sujet">Pourquoi<br>suivre React ?</h2><p>React découpe une page en composants (un bouton, un menu, une carte de projet) qui réagissent aux actions de l’utilisateur. Ce portfolio l’utilise d’ailleurs pour son menu, son thème jour/nuit et ses commandes d’animation.</p></div>
+      <div class="fiche-grille"><section><h3>Ce que cette veille m’apporte</h3><p>Comprendre comment une interface moderne se construit et se met à jour, approfondir JavaScript et savoir distinguer une nouveauté utilisable d’une fonction encore en test.</p></section><section><h3>Les questions suivies</h3><ul><li>Quelles nouveautés deviennent stables et lesquelles restent expérimentales ?</li><li>Quelles évolutions facilitent l’accessibilité, par exemple la gestion du focus ?</li><li>Que faut-il vérifier avant de mettre à jour React dans un projet ?</li><li>Quel petit exemple permet de comprendre une annonce ?</li></ul></section></div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-journal">
+      <div class="intro-section"><p class="repere">02 / Journal de lecture React</p><h2 id="titre-journal">Les informations<br>retenues.</h2><p>Chaque entrée distingue les faits annoncés, leur intérêt pour la formation et une piste de mise en pratique.</p></div>
+      <!-- Pour compléter la veille React, dupliquer un article et mettre à jour tous ses champs. -->
+      <article class="journal-article">
+        <div class="journal-meta"><span class="etiquette">React · Stable</span><span>Publié le 09/09/2026</span><span>Consulté le 16/09/2026</span></div>
+        <div class="journal-contenu"><h3>React 19.3 : des transitions et des références de fragments désormais stables</h3><p>React 19.3 rend stables <code>ViewTransition</code> et les références de fragments, auparavant expérimentaux. Le premier permet d’animer certains changements d’interface avec les mécanismes du navigateur. Les secondes donnent accès à un groupe d’éléments, par exemple pour déplacer le focus, sans ajouter un conteneur HTML.</p><p><strong>Intérêt pour ma formation :</strong> apprendre à vérifier le statut actuel d’une fonctionnalité. Un ancien article peut encore la présenter comme expérimentale alors qu’une version récente l’a stabilisée.</p><p><strong>À essayer :</strong> dans un exercice React séparé, comparer l’apparition d’un élément avec une transition CSS simple. Vérifier que l’animation reste facultative et que le clavier fonctionne.</p><a class="lien-texte" href="https://react.dev/blog/2026/09/09/react-19-3">Source : équipe React — React 19.3 <span aria-hidden="true">↗</span></a></div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="titre-lexique"><div class="intro-section"><p class="repere">03 / Lexique React</p><h2 id="titre-lexique">Quelques mots<br>pour suivre.</h2></div><dl class="lexique">
+      <div><dt>Composant</dt><dd>Une partie d’interface que l’on peut réutiliser, par exemple un bouton ou un aperçu de projet.</dd></div>
+      <div><dt>Hook</dt><dd>Une fonction comme <code>useState</code> ou <code>useEffect</code> qui permet à un composant de mémoriser un état ou de réagir à un changement. Le menu de ce portfolio en utilise.</dd></div>
+      <div><dt>JSX</dt><dd>Une écriture proche du HTML pour décrire l’interface dans le JavaScript. Elle doit être compilée ; ce portfolio utilise directement <code>createElement</code> pour s’en passer.</dd></div>
+      <div><dt>Stable et expérimental</dt><dd>Une fonctionnalité stable est proposée pour un usage normal selon les garanties du projet. Une fonction expérimentale reste en évolution et peut changer.</dd></div>
+    </dl><div class="boutons"><a class="bouton" href="https://react.dev/blog">Blog officiel React ↗</a><a class="bouton" href="https://github.com/facebook/react/releases">Versions officielles React ↗</a></div></section>
+
+    <a class="veille-suivante" href="veille-nodejs.html"><span>Veille suivante · n°2 / 2</span><strong>Node.js : JavaScript côté serveur →</strong></a>
+  </main>
+  <footer class="pied-page"><div class="pied-interieur conteneur"><a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a><p>© 2026 Ilyes Hamouchti · Portfolio personnel</p><div class="pied-liens"><a href="mentions-legales.html">Mentions légales</a><a href="#contenu">Retour en haut ↑</a></div></div></footer>
+</body>
+</html>

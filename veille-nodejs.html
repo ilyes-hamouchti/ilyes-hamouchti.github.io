@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06090d">
+  <meta name="description" content="Veille technologique Node.js : versions LTS et Current, notes de version, sécurité, lexique et sources officielles.">
+  <title>Veille n°2 · Node.js — Ilyes Hamouchti</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="js/securite.js?v=terminal-1"></script>
+  <script src="js/theme.js?v=terminal-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=terminal-1">
+  <link rel="stylesheet" href="css/animations.css?v=terminal-1">
+  <link rel="stylesheet" href="css/theme.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
+  <script src="js/vendor/react-portfolio.js" defer></script>
+  <script src="js/animations.js?v=terminal-1" defer></script>
+  <script src="js/navigation.js?v=terminal-1" defer></script>
+  <script src="js/effets.js?v=terminal-1" defer></script>
+</head>
+<body class="veille-node">
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <nav class="navigation conteneur" aria-label="Navigation principale">
+      <a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a>
+      <div class="commandes-navigation">
+        <button class="bouton-mouvement" type="button" hidden aria-label="Mettre les animations en pause">Animations Ⅱ</button>
+        <button class="menu-bouton" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>Menu</button>
+      </div>
+      <ul class="liens-navigation" id="menu-principal">
+        <li><a href="index.html#a-propos">À propos</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="veille.html" aria-current="page">Veilles</a></li>
+        <li><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="conteneur" tabindex="-1">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="veille.html">← Toutes les veilles</a></nav>
+    <div class="veille-bandeau"><svg class="veille-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z"/><path d="M24 14v20M17 18l7-4 7 4"/></svg><p>Veille <strong>n°2 / 2</strong> · <strong>Node.js</strong> · back-end · carnet ouvert le 16/09/2026</p></div>
+    <header class="page-intro"><p class="repere">Veille n°2 · Back-end</p><h1>Node.js.<br>JavaScript côté serveur.</h1><p>Suivre l’évolution de Node.js, l’environnement qui exécute JavaScript en dehors du navigateur, notamment pour créer des serveurs et des API : versions, maintenance et sécurité.</p></header>
+
+    <section class="section" aria-labelledby="titre-sujet">
+      <div class="intro-section"><p class="repere">01 / Le sujet</p><h2 id="titre-sujet">Pourquoi<br>suivre Node.js ?</h2><p>Node.js permet d’écrire la partie serveur d’une application dans le même langage que l’interface. Un serveur doit être tenu à jour : suivre ses versions, c’est aussi suivre sa sécurité.</p></div>
+      <div class="fiche-grille"><section><h3>Ce que cette veille m’apporte</h3><p>Comprendre comment une interface échange avec une application serveur, et apprendre à maintenir un environnement : choisir une version, lire une note de version, préparer une mise à jour.</p></section><section><h3>Les questions suivies</h3><ul><li>Comment choisir une version de Node.js encore maintenue ?</li><li>Quelles mises à jour corrigent la sécurité (OpenSSL, requêtes HTTP) ?</li><li>Comment vérifier le statut d’une API avant de l’utiliser ?</li><li>Que tester après une mise à jour compatible ?</li></ul></section></div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-journal">
+      <div class="intro-section"><p class="repere">02 / Journal de lecture Node.js</p><h2 id="titre-journal">Les informations<br>retenues.</h2><p>Chaque entrée distingue les faits annoncés, leur intérêt pour la formation et une piste de mise en pratique.</p></div>
+      <!-- Pour compléter la veille Node.js, dupliquer un article et mettre à jour tous ses champs. -->
+      <article class="journal-article">
+        <div class="journal-meta"><span class="etiquette">Node.js · LTS</span><span>Publié sur le blog le 09/09/2026</span><span>Note de version : 08/09/2026</span><span>Consulté le 16/09/2026</span></div>
+        <div class="journal-contenu"><h3>Node.js 24.21.0 : entretenir une version à support long</h3><p>Cette version de la branche LTS met notamment à jour OpenSSL, qui intervient dans les communications chiffrées, et Undici, utilisé pour des requêtes HTTP. Elle ajoute aussi des améliorations à certaines API, dont l’analyse des types MIME avec <code>MIMEType.parse</code>.</p><p><strong>Intérêt pour ma formation :</strong> comprendre qu’un environnement serveur évolue même sans changer de version majeure. Lire les notes aide à préparer une mise à jour et à savoir ce qu’il faut vérifier dans son application.</p><p><strong>À essayer :</strong> relever la version utilisée dans un petit projet Node.js, lire sa note de version, puis tester le projet après une mise à jour compatible.</p><a class="lien-texte" href="https://nodejs.org/en/blog/release/v24.21.0">Source : Node.js — version 24.21.0 LTS <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="journal-article">
+        <div class="journal-meta"><span class="etiquette">Node.js · Current</span><span>Publié le 09/09/2026</span><span>Consulté le 16/09/2026</span></div>
+        <div class="journal-contenu"><h3>Node.js 26.8.2 : distinguer une version Current d’une fonctionnalité expérimentale</h3><p>La version 26.8.2 appartient à la branche Current. Sa note mentionne notamment des mises à jour d’Undici et d’OpenSSL, ainsi que la dépréciation documentée d’une méthode interne de <code>node:net</code>.</p><p><strong>Intérêt pour ma formation :</strong> « Current » désigne une phase du cycle de publication. Cela ne signifie pas que toutes les fonctions de cette version sont expérimentales. Le statut d’une API se vérifie dans sa documentation.</p><p><strong>À essayer :</strong> comparer les branches 24 et 26 sur la page officielle des versions, puis rechercher le statut d’une API utilisée dans un exercice.</p><a class="lien-texte" href="https://nodejs.org/en/blog/release/v26.8.2">Source : Node.js — version 26.8.2 Current <span aria-hidden="true">↗</span></a></div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="titre-lexique"><div class="intro-section"><p class="repere">03 / Lexique Node.js</p><h2 id="titre-lexique">Quelques mots<br>pour suivre.</h2></div><dl class="lexique">
+      <div><dt>API</dt><dd>Un ensemble de fonctions ou de règles pour utiliser un outil ou échanger avec un service.</dd></div>
+      <div><dt>LTS</dt><dd>« Long Term Support » : une branche bénéficiant d’une période de maintenance prolongée. Son calendrier doit être vérifié.</dd></div>
+      <div><dt>Current</dt><dd>La branche courante de Node.js, qui reçoit les nouveautés avant son éventuel passage en LTS.</dd></div>
+      <div><dt>Dépréciation</dt><dd>Un signal indiquant qu’un élément est déconseillé et qu’une solution de remplacement peut être nécessaire. Cela ne signifie pas toujours qu’il a déjà été supprimé.</dd></div>
+      <div><dt>OpenSSL</dt><dd>La bibliothèque de chiffrement utilisée par Node.js pour les communications sécurisées (HTTPS). Ses mises à jour corrigent souvent des failles.</dd></div>
+      <div><dt>npm</dt><dd>Le gestionnaire de paquets fourni avec Node.js, qui installe les bibliothèques dont dépend un projet.</dd></div>
+    </dl><div class="boutons"><a class="bouton" href="https://nodejs.org/en/blog">Blog officiel Node.js ↗</a><a class="bouton" href="https://nodejs.org/en/about/previous-releases">Calendrier officiel des versions ↗</a></div></section>
+
+    <a class="veille-suivante" href="veille-react.html"><span>Veille précédente · n°1 / 2</span><strong>← React : les interfaces en composants</strong></a>
+  </main>
+  <footer class="pied-page"><div class="pied-interieur conteneur"><a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a><p>© 2026 Ilyes Hamouchti · Portfolio personnel</p><div class="pied-liens"><a href="mentions-legales.html">Mentions légales</a><a href="#contenu">Retour en haut ↑</a></div></div></footer>
+</body>
+</html>

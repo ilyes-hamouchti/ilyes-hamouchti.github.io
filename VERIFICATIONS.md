@@ -1,3 +1,13 @@
+# Vérifications de la version « terminal », 30 novembre 2026
+
+- Les sept pages ont été ouvertes dans Chromium à 320, 768 et 1440 pixels : aucune erreur console, aucune violation de la politique de sécurité (CSP) et aucun débordement horizontal.
+- Terminal : frappe de l’introduction, commandes `help`, `alternance`, `sudo …` et commande inconnue vérifiées. Une saisie `<img src=x onerror=alert(1)>` est affichée comme du texte, sans exécution.
+- API GitHub (réponses simulées) : cartes, date relative et dernier push affichés. Une description contenant du HTML reste du texte ; un dépôt avec un lien `javascript:` est écarté. En cas de refus de GitHub (limite de requêtes), la sélection de secours s’affiche.
+- CV : téléchargement réel vérifié (fichier `CV-Ilyes-Hamouchti.pdf`, 439 Ko, progression puis confirmation). La fenêtre d’affichage s’ouvre, montre le journal et la progression, affiche l’aperçu, et se ferme avec Échap.
+- Thème jour et thème nuit, veilles React (cyan) et Node.js (vert) contrôlés sur ordinateur et sur mobile.
+- Photo de profil réduite à 900 × 1200 pixels ; ses métadonnées (dont les coordonnées GPS) ont été supprimées.
+- Non testé ici : le lecteur PDF intégré (absent du navigateur de test, qui affiche l’aperçu image), Safari iOS et Firefox réels, et la publication sur GitHub Pages.
+
 # Vérifications de l’aperçu, mises à jour le 17 septembre 2026
 
 Cette version est un aperçu à compléter avant publication. La réalisation du portfolio et la mise à jour du CV ne sont pas encore terminées.

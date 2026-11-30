@@ -1,32 +1,30 @@
 /* 1. Les couleurs et les polices du portfolio se modifient ici. */
 :root {
   color-scheme: dark;
-  --fond: #0b1017;
-  --surface: #111b27;
-  --surface-claire: #172330;
-  --texte: #edf1f5;
-  --texte-secondaire: #adb9c8;
-  --accent: #a7ccf4;
-  --bordure: #344150;
-  --accent-survol: #c7e2ff;
-  --texte-bouton: #0b1017;
+  --fond: #06090d;
+  --surface: #0c1218;
+  --surface-claire: #131c24;
+  --texte: #e6edf3;
+  --texte-secondaire: #9fb0bf;
+  --accent: #b8f53d;
+  --bordure: #24313c;
+  --accent-survol: #d4ff7a;
+  --texte-bouton: #06090d;
   --note: #f0cc97;
-  --orbite-trait: #435b70;
-  --orbite-interieur: #304c64;
-  --orbite-planete: #111d29;
-  --orbite-contour: #6184a2;
-  --orbite-anneau: #8daecb;
-  --orbite-etoile: #89a2b8;
-  --orbite-satellite: #d9ebff;
-  --police: 'Segoe UI', Arial, sans-serif;
-  --police-titre: 'Trebuchet MS', 'Segoe UI', sans-serif;
-  --police-repere: Consolas, 'Courier New', monospace;
+  --glitch-1: #ff3d7f;
+  --glitch-2: #3df5f0;
+  --terminal-fond: #05080b;
+  --ombre: 0 18px 50px #0008;
+  --police: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --police-titre: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --police-repere: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace;
   --largeur: 1160px;
 }
 
 /* 2. Base mobile : les colonnes sont ajoutées plus bas, sur écran large. */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html, body { overflow-x: clip; }
 body { margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police); line-height: 1.65; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }

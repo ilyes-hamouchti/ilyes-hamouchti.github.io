@@ -4,17 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sécurité : seules les ressources du site et l'API publique de GitHub sont autorisées. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06090d">
   <meta name="description"
-    content="Le portfolio d’Ilyes Hamouchti, étudiant en deuxième année de BTS SIO à l’IPSSI. Projets web, parcours et veille sur React et Node.js.">
-  <title>Ilyes Hamouchti — Portfolio BTS SIO</title>
+    content="Portfolio d’Ilyes Hamouchti, développeur fullstack en formation : BTS SIO à l’IPSSI, en alternance à La Poste Groupe. Projets, CV, compétences et deux veilles technologiques (React et Node.js).">
+  <title>Ilyes Hamouchti — Développeur fullstack · Portfolio BTS SIO</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <script src="js/theme.js?v=jour-nuit-1"></script>
-  <link rel="stylesheet" href="css/style.css?v=jour-nuit-1">
-  <link rel="stylesheet" href="css/animations.css?v=jour-nuit-1">
-  <link rel="stylesheet" href="css/theme.css?v=jour-nuit-1">
+  <script src="js/securite.js?v=terminal-1"></script>
+  <script src="js/theme.js?v=terminal-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=terminal-1">
+  <link rel="stylesheet" href="css/animations.css?v=terminal-1">
+  <link rel="stylesheet" href="css/theme.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
   <script src="js/vendor/react-portfolio.js" defer></script>
-  <script src="js/animations.js?v=jour-nuit-1" defer></script>
-  <script src="js/navigation.js?v=jour-nuit-1" defer></script>
+  <script src="js/animations.js?v=terminal-1" defer></script>
+  <script src="js/navigation.js?v=terminal-1" defer></script>
+  <script src="js/effets.js?v=terminal-1" defer></script>
+  <script src="js/terminal.js?v=terminal-1" defer></script>
+  <script src="js/cv.js?v=terminal-1" defer></script>
+  <script src="js/github.js?v=terminal-1" defer></script>
+  <script src="js/citation.js?v=terminal-1" defer></script>
 </head>
 
 <body>
@@ -33,85 +46,129 @@
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#projets">Projets</a></li>
-        <li><a href="veille.html">Veille</a></li>
+        <li><a href="veille.html">Veilles</a></li>
         <li><a href="#contact">Contact <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenu" tabindex="-1">
-    <section class="accueil conteneur" aria-labelledby="titre-accueil">
-      <div class="accueil-reperes">
-        <p class="repere">Portfolio personnel</p>
-        <p class="repere">BTS SIO · IPSSI · 2025—2027</p>
-      </div>
-      <div class="accueil-composition">
-        <div class="accueil-texte">
-          <h1 id="titre-accueil"><span>Ilyes</span><span class="nom-famille">Hamouchti.</span></h1>
-          <p class="accueil-description"><strong>Étudiant en deuxième année de BTS SIO à l’IPSSI.</strong> Je
-            m’intéresse au développement web, de la construction d’une interface à la logique qui la fait fonctionner.
-          </p>
-          <div class="boutons">
-            <a class="bouton bouton-principal" href="#projets">Découvrir mes projets <span class="fleche"
-                aria-hidden="true">↗</span></a>
-            <a class="bouton" href="#cv">Mon CV <span aria-hidden="true">↓</span></a>
+    <section class="accueil" aria-labelledby="titre-accueil">
+      <!-- Fond animé décoratif : une pluie de caractères dessinée par effets.js. -->
+      <canvas class="pluie-code" aria-hidden="true"></canvas>
+      <div class="accueil-interieur conteneur">
+        <div class="accueil-reperes">
+          <p class="repere">Portfolio · Développeur fullstack</p>
+          <p class="repere">BTS SIO · IPSSI · 2025—2027</p>
+        </div>
+        <div class="accueil-composition">
+          <div class="accueil-texte">
+            <h1 id="titre-accueil"><span class="prefixe">&gt; bonjour, je suis</span><span class="glitch"
+                data-text="Ilyes">Ilyes</span><span class="nom-famille glitch"
+                data-text="Hamouchti.">Hamouchti.</span></h1>
+            <p class="accueil-description"><strong>Développeur fullstack en formation, actuellement en alternance à
+                La Poste Groupe.</strong> Étudiant en deuxième année de BTS SIO à l’IPSSI, je construis des interfaces
+              et la logique qui les fait fonctionner.</p>
+            <ul class="accueil-qualites" aria-label="Qualités">
+              <li>Organisé</li>
+              <li>Autonome</li>
+              <li>Créatif</li>
+            </ul>
+            <div class="boutons">
+              <a class="bouton bouton-principal" href="#projets">Découvrir mes projets <span class="fleche"
+                  aria-hidden="true">↗</span></a>
+              <a class="bouton" href="#cv">Mon CV <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+
+          <!-- Terminal : le texte est lisible sans JavaScript ; terminal.js le « tape » puis le rend interactif. -->
+          <div class="terminal-zone">
+            <div class="terminal">
+              <div class="terminal-barre" aria-hidden="true">
+                <span class="pastille"></span><span class="pastille"></span><span class="pastille"></span>
+                <span class="terminal-titre">ilyes@portfolio: ~ — bash</span>
+              </div>
+              <p class="sr-only">Présentation sous forme de terminal : Ilyes Hamouchti, développeur fullstack en
+                formation. Alternance en cours à La Poste Groupe en tant que gestionnaire processus national, de
+                septembre 2026 à juin 2027, au rythme d’une semaine en entreprise et d’une semaine en formation.</p>
+              <div class="terminal-ecran" id="terminal-ecran">
+                <div class="terminal-intro" aria-hidden="true">
+                  <span class="ligne" data-commande><span class="invite">ilyes@portfolio:<b>~</b>$</span> <span
+                      class="cmd">whoami</span></span>
+                  <span class="ligne sortie">Ilyes Hamouchti — développeur fullstack en formation</span>
+                  <span class="ligne" data-commande><span class="invite">ilyes@portfolio:<b>~</b>$</span> <span
+                      class="cmd">cat alternance.txt</span></span>
+                  <span class="ligne sortie"><span class="succes">[EN COURS]</span> La Poste Groupe · Gestionnaire processus national</span>
+                  <span class="ligne discret">Sept. 2026 → juin 2027 · 1 sem. entreprise / 1 sem. école</span>
+                  <span class="ligne" data-commande><span class="invite">ilyes@portfolio:<b>~</b>$</span> <span
+                      class="cmd">ls competences/</span></span>
+                  <span class="ligne info">java  react  nodejs  javascript  php  sql  merise</span>
+                  <span class="ligne" data-commande><span class="invite">ilyes@portfolio:<b>~</b>$</span> <span
+                      class="cmd">echo "Tapez help pour explorer"</span></span>
+                  <span class="ligne sortie">Tapez <span class="succes">help</span> pour explorer ↓</span>
+                </div>
+                <div class="terminal-historique"></div>
+                <div class="terminal-saisie" hidden>
+                  <label for="terminal-commande">ilyes@portfolio:~$</label>
+                  <input id="terminal-commande" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+                    spellcheck="false" maxlength="60" enterkeyhint="send" aria-describedby="terminal-aide">
+                </div>
+              </div>
+              <div class="sr-only" id="terminal-annonce" aria-live="polite"></div>
+            </div>
+            <p class="terminal-aide" id="terminal-aide" hidden>Terminal interactif : essayez <kbd>help</kbd>,
+              <kbd>cv</kbd>, <kbd>alternance</kbd> ou <kbd>projets</kbd>.</p>
           </div>
         </div>
-        <!-- Illustration décorative : les groupes SVG tournent grâce au CSS. -->
-        <svg class="illustration-orbite" viewBox="0 0 560 560" width="560" height="560" fill="none" aria-hidden="true"
-          focusable="false">
-          <circle class="anneau-orbite animation-continue" cx="280" cy="280" r="212" stroke="var(--orbite-trait)"
-            stroke-dasharray="2 9" />
-          <circle cx="280" cy="280" r="175" stroke="var(--orbite-trait)" />
-          <circle cx="280" cy="280" r="119" fill="var(--orbite-planete)" stroke="var(--orbite-contour)" />
-          <path d="M280 161C218 179 204 371 280 399M280 161C341 179 355 371 280 399" stroke="var(--orbite-interieur)" />
-          <ellipse cx="280" cy="280" rx="119" ry="40" stroke="var(--orbite-interieur)" />
-          <path d="M181 216C237 242 323 242 379 216M181 344C237 318 323 318 379 344" stroke="var(--orbite-interieur)" />
-          <ellipse cx="280" cy="280" rx="264" ry="76" transform="rotate(-35 280 280)" stroke="var(--orbite-anneau)" />
-          <g class="satellite animation-continue">
-            <path d="M454 159A212 212 0 0 0 420 121" stroke="var(--accent)" stroke-width="2" />
-            <circle cx="454" cy="159" r="13" fill="var(--accent)" fill-opacity=".09" />
-            <circle cx="454" cy="159" r="5" fill="var(--orbite-satellite)" />
-          </g>
-          <g class="etoiles animation-continue" stroke="var(--orbite-etoile)">
-            <path d="M280 32V56M268 44H292M500 330V342M494 336H506M80 123V135M74 129H86" />
-            <circle cx="421" cy="442" r="2" fill="var(--orbite-etoile)" />
-            <circle cx="137" cy="209" r="2" fill="var(--orbite-etoile)" />
-            <circle cx="335" cy="505" r="2" fill="var(--orbite-etoile)" />
-          </g>
-        </svg>
-      </div>
-      <div class="accueil-bas">
-        <p class="statut">Alternance trouvée</p>
-        <p>Développement &amp; apprentissage</p>
-        <a href="#a-propos">Faire connaissance <span class="invitation-defiler animation-continue"
-            aria-hidden="true">↓</span></a>
+        <div class="accueil-bas">
+          <p class="statut">En alternance · La Poste Groupe</p>
+          <p>1 semaine entreprise / 1 semaine école</p>
+          <a href="#a-propos">Faire connaissance <span class="invitation-defiler animation-continue"
+              aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
 
     <section class="section" id="a-propos" aria-labelledby="titre-presentation">
       <div class="presentation conteneur">
         <figure class="portrait">
-          <img src="assets/images/ilyes-hamouchti.jpeg" alt="Portrait d’Ilyes Hamouchti" width="2316" height="3088"
+          <!-- Photo de profil : remplacer assets/images/ilyes-hamouchti.jpeg (voir le README). -->
+          <img src="assets/images/ilyes-hamouchti.jpeg" alt="Portrait d’Ilyes Hamouchti" width="900" height="1200"
             loading="lazy">
           <figcaption><span>ILYES HAMOUCHTI</span><span>01 / PROFIL</span></figcaption>
         </figure>
         <div class="presentation-texte">
           <p class="repere">01 / À propos</p>
-          <h2 id="titre-presentation">De la curiosité<br>aux premiers projets.</h2>
+          <h2 id="titre-presentation">De la curiosité<br>au développement.</h2>
           <p>Mon parcours m’a conduit des études de STAPS au support à l’action managériale, puis à l’informatique.
-            Aujourd’hui, je poursuis un BTS Services informatiques aux organisations à l’IPSSI.</p>
+            Aujourd’hui, je prépare un BTS Services informatiques aux organisations à l’IPSSI, <strong>en alternance
+              à La Poste Groupe</strong> comme gestionnaire processus national.</p>
           <p>J’aime voir une page prendre forme et comprendre comment une action produit un résultat : organiser le
-            contenu, travailler la mise en page, puis ajouter les interactions utiles. Ce portfolio rassemble des
-            projets réalisés pendant mon apprentissage.</p>
-          <p class="note-personnelle">L’animation de groupes et l’encadrement m’ont aussi appris à communiquer,
-            organiser des activités et travailler avec les autres. En dehors de l’informatique, je m’intéresse au sport
-            et aux voyages.</p>
-          <div class="encadre" id="cv">
-            <p><strong>Mon CV IPSSI</strong></p>
-            <a href="./assets/images/HAMOUCHTI-Ilyes-cv (3) (1).pdf" target="_blank" rel="noopener noreferrer">Ouvrir le
-              CV</a>
+            contenu, travailler la mise en page, puis ajouter la logique et les interactions utiles, côté client comme
+            côté serveur.</p>
+          <p class="note-personnelle">L’animation et la direction de séjours m’ont appris à coordonner une équipe,
+            planifier et garder mon sang-froid. En dehors de l’informatique : salle de sport, ski et voyages (Maroc,
+            Turquie, Suisse). Je parle arabe, espagnol et anglais.</p>
 
+          <div class="cv-bloc projecteur" id="cv">
+            <a class="cv-miniature" href="assets/documents/cv-ilyes-hamouchti.pdf" data-cv-ouvrir
+              aria-label="Afficher mon CV en grand">
+              <img src="assets/documents/cv-apercu.jpg" alt="" width="900" height="1271" loading="lazy">
+            </a>
+            <div class="cv-infos">
+              <p class="repere">cv-ilyes-hamouchti.pdf · PDF · 440 Ko</p>
+              <h3>Mon CV · version novembre 2026</h3>
+              <p>Développeur fullstack · alternance La Poste Groupe · BTS SIO à l’IPSSI.</p>
+              <div class="boutons">
+                <a class="bouton bouton-cv" href="assets/documents/cv-ilyes-hamouchti.pdf" target="_blank"
+                  rel="noopener" data-cv-ouvrir><span>Afficher le CV</span> <span aria-hidden="true">⤢</span></a>
+                <a class="bouton bouton-principal bouton-cv" href="assets/documents/cv-ilyes-hamouchti.pdf"
+                  download="CV-Ilyes-Hamouchti.pdf" data-cv-telecharger><span class="remplissage"
+                    aria-hidden="true"></span><span class="bouton-cv-texte">Télécharger le CV</span> <span
+                    aria-hidden="true">↓</span></a>
+              </div>
+              <p class="cv-statut" role="status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -121,23 +178,55 @@
       <div class="intro-section">
         <p class="repere">02 / Parcours</p>
         <h2 id="titre-parcours">Les étapes<br>de mon parcours.</h2>
-        <p>Une formation en informatique, un premier stage web et des expériences au contact des autres.</p>
+        <p>Une alternance en cours, une formation en informatique, un stage de développement et des expériences au
+          contact des autres.</p>
       </div>
+
+      <article class="alternance-carte projecteur" aria-labelledby="titre-alternance">
+        <div>
+          <p class="badge-en-cours">EN COURS · CONTRAT D’APPRENTISSAGE</p>
+          <h3 id="titre-alternance">Gestionnaire processus national</h3>
+          <p class="alternance-entreprise">La Poste Groupe · Siège, Paris 15<sup>e</sup></p>
+        </div>
+        <dl class="alternance-faits">
+          <div>
+            <dt>Période</dt>
+            <dd>Septembre 2026 → juin 2027</dd>
+          </div>
+          <div>
+            <dt>Rythme</dt>
+            <dd>1 semaine en entreprise / 1 semaine en formation</dd>
+          </div>
+          <div>
+            <dt>Formation associée</dt>
+            <dd>BTS SIO à l’IPSSI</dd>
+          </div>
+        </dl>
+        <ul class="alternance-missions">
+          <li>Analyse, suivi et optimisation des processus métiers à l’échelle nationale.</li>
+          <li>Modélisation et cartographie de processus, analyse de performance.</li>
+          <li>Amélioration continue des outils et des méthodes de travail.</li>
+          <li>Rédaction de procédures et de documentation opérationnelle.</li>
+          <li>Utilisation d’outils informatiques et de gestion de données dans des projets d’organisation.</li>
+          <li>Veille et déploiement d’outils de gestion, coordination avec les parties prenantes.</li>
+        </ul>
+      </article>
+
       <div class="parcours-colonnes">
         <div>
           <h3>Formation</h3>
           <ol class="parcours-liste">
-            <li><span class="parcours-date">2025 — 2027 · EN COURS</span>
+            <li><span class="parcours-date">OCTOBRE 2025 — JUILLET 2027 · EN COURS</span>
               <h4>BTS SIO · IPSSI</h4>
-              <p>Services informatiques aux organisations. Deuxième année.</p>
+              <p>Services informatiques aux organisations. Deuxième année, en alternance.</p>
             </li>
-            <li><span class="parcours-date">2024 — 2025</span>
+            <li><span class="parcours-date">2024 — JUIN 2025</span>
               <h4>BTS Support à l’action managériale</h4>
               <p>Institut Supérieur Clorivière, Paris.</p>
             </li>
             <li><span class="parcours-date">2023 — 2024</span>
-              <h4>Première année de licence STAPS</h4>
-              <p>Parcours kinésithérapie, Université Sorbonne Paris Nord, campus de Bobigny.</p>
+              <h4>Licence STAPS, parcours kinésithérapie</h4>
+              <p>Université Sorbonne Paris Nord, campus de Bobigny.</p>
             </li>
             <li><span class="parcours-date">2023</span>
               <h4>Baccalauréat STMG</h4>
@@ -148,33 +237,30 @@
         <div>
           <h3>Expériences</h3>
           <ol class="parcours-liste">
-            <!-- Ajouter ici l'alternance après confirmation de l'entreprise, des dates et des missions. -->
-            <li><span class="parcours-date">SEPTEMBRE 2026 — JUILLET 2027</span>
-              <h4>Gestionnaire processus gestion de parc, en alternance</h4>
-              <p>La Poste, Siège social, Paris 15e (Lemnys) · Modélisation et cartographie de processus, analyse de
-                performance et amélioration continue, rédaction de procédures et documentation opérationnelle, veille et
-                déploiement d'outils de gestion, conduite du changement et coordination avec les parties prenantes,
-                rigueur, autonomie et sens de l'organisation.
-              </p>
+            <li><span class="parcours-date">SEPTEMBRE 2026 — JUIN 2027 · EN COURS</span>
+              <h4>Gestionnaire processus national, en alternance</h4>
+              <p>La Poste Groupe · Optimisation des processus métiers nationaux, outils et données (détails
+                ci-dessus).</p>
             </li>
             <li><span class="parcours-date">MAI — JUIN 2026</span>
-              <h4>Stage en développement front-end</h4>
-              <p>Gringer · Travail sur une page présentant des exemples de sites WordPress, CMS et HTML/CSS/JavaScript.
-              </p>
+              <h4>Développeur, stage</h4>
+              <p>Gringer · Création d’une page sur le site de l’entreprise (type CMS) présentant des exemples de sites
+                réalisés en WordPress, en CMS et codés en HTML / CSS / JavaScript.</p>
             </li>
             <li><span class="parcours-date">JUIN — AOÛT 2024</span>
-              <h4>Direction et assistant sanitaire</h4>
-              <p>VELS · Coordination d’équipe, organisation des activités, sécurité et suivi du bien-être des
-                participants.</p>
+              <h4>Directeur de séjour, stage</h4>
+              <p>VELS · Gestion et coordination d’équipe, planification des activités, application rigoureuse des
+                protocoles, suivi du bien-être des participants et gestion des situations d’urgence.</p>
             </li>
             <li><span class="parcours-date">2024</span>
               <h4>Stage en ressources humaines</h4>
               <p>Ateliers municipaux de Livry-Gargan · Suivi administratif, planification et préparation de documents
                 fournisseurs.</p>
             </li>
-            <li><span class="parcours-date">2020 — 2022</span>
-              <h4>Vente et accueil</h4>
-              <p>Marché local / Vels Aujourd’hui · Accueil, tenue du stand, caisse et présentation des produits.</p>
+            <li><span class="parcours-date">DEPUIS JANVIER 2022</span>
+              <h4>Animateur-tuteur</h4>
+              <p>Associations · Sécurité et suivi de la santé des mineurs, coordination des plannings et des
+                protocoles médicaux, organisation de veillées, d’activités collectives et de cérémonies officielles.</p>
             </li>
           </ol>
         </div>
@@ -185,42 +271,61 @@
       <div class="intro-section">
         <p class="repere">03 / Compétences</p>
         <h2 id="titre-competences">Ma boîte à outils.</h2>
-        <p>Les technologies et les outils abordés dans mon parcours. Je continue à les pratiquer et à progresser au fil
-          des projets.</p>
+        <p>Les langages et les outils de mon CV, avec mon niveau actuel. Je continue à les pratiquer au fil des
+          projets, de la formation et de l’alternance.</p>
       </div>
-      <dl class="competences-liste">
-        <div class="competence-ligne">
-          <dt>Développement web</dt>
-          <dd>HTML · CSS · JavaScript · PHP<p>Structurer des pages, travailler leur présentation et programmer des
-              interactions.</p>
-          </dd>
-        </div>
-        <div class="competence-ligne">
-          <dt>Données et modélisation</dt>
-          <dd>SQL · MySQL · phpMyAdmin · Merise</dd>
-        </div>
-        <div class="competence-ligne">
-          <dt>Outils de travail</dt>
-          <dd>Git &amp; GitHub · Visual Studio · draw.io · JIRA · Microsoft Project</dd>
-        </div>
-        <div class="competence-ligne">
-          <dt>Technologies suivies</dt>
-          <dd>React · Node.js<p>Deux sujets de ma veille pour mieux comprendre les applications JavaScript, côté
-              interface et côté serveur.</p>
-          </dd>
-        </div>
-      </dl>
+      <div class="competences-grille">
+        <section class="competences-bloc large projecteur" aria-labelledby="comp-dev">
+          <h3 id="comp-dev">Développement fullstack et mobile</h3>
+          <ul class="niveaux">
+            <li>Java <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+            <li>React <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+            <li>Node.js <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+            <li>JavaScript <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+            <li>HTML5 / CSS3 <span class="jauge niveau-4" role="img" aria-label="4 sur 5"><i></i></span></li>
+            <li>PHP <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+            <li>SQL <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+            <li>Merise <span class="jauge niveau-45" role="img" aria-label="4,5 sur 5"><i></i></span></li>
+          </ul>
+        </section>
+        <section class="competences-bloc projecteur" aria-labelledby="comp-env">
+          <h3 id="comp-env">Environnement et outils</h3>
+          <ul class="niveaux">
+            <li>Microsoft Teams <span class="jauge niveau-5" role="img" aria-label="5 sur 5"><i></i></span></li>
+            <li>Visual Studio <span class="jauge niveau-4" role="img" aria-label="4 sur 5"><i></i></span></li>
+            <li>draw.io <span class="jauge niveau-4" role="img" aria-label="4 sur 5"><i></i></span></li>
+            <li>phpMyAdmin <span class="jauge niveau-35" role="img" aria-label="3,5 sur 5"><i></i></span></li>
+            <li>Git / GitHub <span class="jauge niveau-2" role="img" aria-label="2 sur 5"><i></i></span></li>
+          </ul>
+        </section>
+        <section class="competences-bloc projecteur" aria-labelledby="comp-projet">
+          <h3 id="comp-projet">Gestion de projets</h3>
+          <ul class="niveaux">
+            <li>Microsoft Project <span class="jauge niveau-25" role="img" aria-label="2,5 sur 5"><i></i></span></li>
+            <li>JIRA <span class="jauge niveau-15" role="img" aria-label="1,5 sur 5"><i></i></span></li>
+          </ul>
+        </section>
+        <section class="competences-bloc projecteur" aria-labelledby="comp-langues">
+          <h3 id="comp-langues">Langues</h3>
+          <ul class="niveaux">
+            <li>Arabe <span class="jauge niveau-5" role="img" aria-label="5 sur 5"><i></i></span></li>
+            <li>Espagnol <span class="jauge niveau-4" role="img" aria-label="4 sur 5"><i></i></span></li>
+            <li>Anglais <span class="jauge niveau-3" role="img" aria-label="3 sur 5"><i></i></span></li>
+          </ul>
+        </section>
+      </div>
     </section>
 
     <section class="section conteneur" id="projets" aria-labelledby="titre-projets">
       <div class="intro-section">
         <p class="repere">04 / Réalisations</p>
         <h2 id="titre-projets">Quelques<br>réalisations.</h2>
-        <p>Le contexte, le fonctionnement et les choix derrière mes réalisations, avec des aperçus des interfaces.</p>
+        <p>Le contexte, le fonctionnement et les choix derrière mes réalisations, puis mes dépôts publics chargés en
+          direct depuis GitHub.</p>
       </div>
       <article class="projet-apercu">
-        <a class="projet-visuel" href="projet-simmu-impot.html" aria-label="Découvrir le projet Simmu-Impôt"><img
-            src="assets/images/simmu-impot.png"
+        <a class="projet-visuel projecteur" href="projet-simmu-impot.html"
+          aria-label="Découvrir le projet Simmu-Impôt"><img src="assets/images/simmu-impot.png"
             alt="Interface de Simmu-Impôt : saisie du salaire et du nombre de parts fiscales" width="1265" height="712"
             loading="lazy"></a>
         <div class="projet-description">
@@ -237,8 +342,8 @@
         </div>
       </article>
       <article class="projet-apercu">
-        <a class="projet-visuel" href="projet-eyes-contact.html" aria-label="Découvrir le projet EYE’s.Contact"><img
-            src="assets/images/eyes-contact.png"
+        <a class="projet-visuel projecteur" href="projet-eyes-contact.html"
+          aria-label="Découvrir le projet EYE’s.Contact"><img src="assets/images/eyes-contact.png"
             alt="Page d’accueil du site scolaire EYE’s.Contact, consacré à des lentilles connectées fictives"
             width="1250" height="650" loading="lazy"></a>
         <div class="projet-description">
@@ -253,47 +358,88 @@
               aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <!-- Le guide Gringer pourra être ajouté après confirmation de la contribution personnelle. -->
+
+      <!-- Dépôts publics chargés par js/github.js depuis l'API GitHub (sans clé, lecture seule). -->
+      <div class="depots" id="depots" aria-labelledby="titre-depots" data-github-utilisateur="ilyes-hamouchti">
+        <div class="depots-entete">
+          <h3 id="titre-depots">En direct de GitHub</h3>
+          <p class="repere">api.github.com · dépôts publics</p>
+        </div>
+        <p class="depots-statut" role="status">Retrouvez tous mes dépôts publics sur GitHub.</p>
+        <ul class="depots-liste"></ul>
+        <a class="lien-texte" href="https://github.com/ilyes-hamouchti" rel="noopener noreferrer">Voir mon profil
+          GitHub <span class="fleche" aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
-    <section class="section" aria-labelledby="titre-veille">
-      <div class="veille-apercu conteneur">
-        <div>
-          <p class="repere">05 / Veille technologique</p>
-          <h2 id="titre-veille">Comprendre ce qui<br>évolue dans le web.</h2>
-          <p>React et Node.js : deux sujets pour découvrir comment se construisent les applications JavaScript. Ce
-            carnet rassemble une première sélection de sources officielles, consultées le 16 septembre 2026.</p><a
-            class="lien-texte" href="veille.html">Lire le carnet de veille <span class="fleche"
-              aria-hidden="true">↗</span></a>
+    <section class="section" id="veille" aria-labelledby="titre-veille">
+      <div class="conteneur">
+        <div class="intro-section">
+          <p class="repere">05 / Veilles technologiques</p>
+          <h2 id="titre-veille">Deux veilles,<br>deux côtés du web.</h2>
+          <p>Une veille côté interface avec React, une veille côté serveur avec Node.js. Chacune a son propre carnet,
+            ses sources officielles et ses entrées datées.</p>
         </div>
-        <ul class="veille-sujets">
-          <li><span>01</span>
-            <div><strong>React</strong>
-              <p>Évolution des interfaces, nouveautés stables et fonctions encore expérimentales.</p>
-            </div>
-          </li>
-          <li><span>02</span>
-            <div><strong>Node.js</strong>
-              <p>Exécution de JavaScript, versions maintenues et lecture des mises à jour.</p>
-            </div>
-          </li>
-          <li><span>03</span>
-            <div><strong>Une méthode à poursuivre</strong>
-              <p>Rechercher, vérifier, reformuler et conserver une trace utile.</p>
-            </div>
-          </li>
-        </ul>
+        <div class="veilles-cartes">
+          <a class="veille-carte veille-react projecteur" href="veille-react.html">
+            <span class="veille-numero">Veille n°1 · Front-end</span>
+            <h3><svg class="veille-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true" focusable="false">
+                <ellipse cx="24" cy="24" rx="21" ry="8" />
+                <ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)" />
+                <ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)" />
+                <circle cx="24" cy="24" r="3.5" fill="currentColor" />
+              </svg>React</h3>
+            <p>La bibliothèque d’interfaces à base de composants : nouveautés, statut stable ou expérimental, impact
+              sur l’accessibilité.</p>
+            <ul>
+              <li>React 19.3 : transitions et références de fragments stables</li>
+              <li>Lexique et sources propres à React</li>
+            </ul>
+            <span class="lien-texte">Lire la veille React <span class="fleche" aria-hidden="true">↗</span></span>
+          </a>
+          <a class="veille-carte veille-node projecteur" href="veille-nodejs.html">
+            <span class="veille-numero">Veille n°2 · Back-end</span>
+            <h3><svg class="veille-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true" focusable="false">
+                <path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" />
+                <path d="M24 14v20M17 18l7-4 7 4" />
+              </svg>Node.js</h3>
+            <p>JavaScript côté serveur : versions LTS et Current, notes de version, mises à jour de sécurité.</p>
+            <ul>
+              <li>Node.js 24.21.0 LTS et 26.8.2 Current</li>
+              <li>Lexique et sources propres à Node.js</li>
+            </ul>
+            <span class="lien-texte">Lire la veille Node.js <span class="fleche" aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <p class="boutons"><a class="bouton" href="veille.html">Ma méthode de veille <span
+              aria-hidden="true">→</span></a></p>
       </div>
+    </section>
+
+    <section class="citation-section conteneur" aria-labelledby="titre-citation">
+      <h2 id="titre-citation" class="sr-only">Citation tech du jour</h2>
+      <figure class="citation" id="citation">
+        <div class="citation-entete"><span>// citation_du_jour.txt</span><button class="citation-autre" type="button"
+            hidden>↻ Une autre</button></div>
+        <blockquote>Les programmes doivent être écrits pour être lus par des humains, et seulement accessoirement pour
+          être exécutés par des machines.</blockquote>
+        <figcaption>— Harold Abelson<span class="citation-original" lang="en">Programs must be written for people to
+            read, and only incidentally for machines to execute.</span></figcaption>
+      </figure>
     </section>
 
     <section class="contact conteneur" id="contact" aria-labelledby="titre-contact">
       <p class="repere">06 / Contact</p>
       <h2 id="titre-contact">Une question sur<br>mon parcours ou un projet ?</h2>
-      <p>Retrouvez mon code sur GitHub. Les liens de contact seront finalisés avec mes coordonnées confirmées.</p>
+      <p>Écrivez-moi par e-mail ou retrouvez-moi sur LinkedIn et GitHub. Je réponds avec plaisir aux questions sur mon
+        alternance, ma formation ou mes projets.</p>
       <div class="contact-liens">
-        <a href="https://github.com/ilyes-hamouchti">GitHub <span class="fleche" aria-hidden="true">↗</span></a>
-        <a href="mailto:ilyes.hamouchti@gmail.com">📧 Mail<span class="fleche" aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/ilyes-hamouchti/">💼 LinkedIn <span class="fleche"
+        <a href="mailto:ilyes.hamouchti@gmail.com">E-mail <span class="fleche" aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/ilyes-hamouchti/" rel="noopener noreferrer">LinkedIn <span
+            class="fleche" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ilyes-hamouchti" rel="noopener noreferrer">GitHub <span class="fleche"
             aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -306,6 +452,24 @@
           ↑</a></div>
     </div>
   </footer>
+
+  <!-- Fenêtre d'affichage du CV, ouverte par js/cv.js. -->
+  <dialog class="cv-dialogue" id="cv-dialogue" aria-labelledby="cv-dialogue-titre">
+    <div class="cv-dialogue-barre">
+      <span class="pastille" aria-hidden="true"></span><span class="pastille" aria-hidden="true"></span><span
+        class="pastille" aria-hidden="true"></span>
+      <h2 id="cv-dialogue-titre">~/documents/cv-ilyes-hamouchti.pdf</h2>
+      <a class="bouton" href="assets/documents/cv-ilyes-hamouchti.pdf" target="_blank" rel="noopener"><span
+          aria-hidden="true">↗</span> <span class="libelle-long">Nouvel onglet</span><span class="sr-only"> (ouvrir
+          le CV dans un nouvel onglet)</span></a>
+      <a class="bouton bouton-principal" href="assets/documents/cv-ilyes-hamouchti.pdf"
+        download="CV-Ilyes-Hamouchti.pdf" data-cv-telecharger><span aria-hidden="true">↓</span> <span
+          class="libelle-long bouton-cv-texte">Télécharger</span><span class="sr-only"> le CV</span></a>
+      <button class="bouton cv-fermer" type="button" aria-label="Fermer le CV">×</button>
+    </div>
+    <pre class="cv-journal" aria-hidden="true"></pre>
+    <div class="cv-document chargement"></div>
+  </dialog>
 </body>
 
 </html>

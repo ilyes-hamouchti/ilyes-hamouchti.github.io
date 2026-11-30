@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06090d">
   <meta name="description" content="Présentation du projet Simmu-Impôt : une interface de simulation et un calcul progressif en JavaScript.">
   <title>Simmu-Impôt — Ilyes Hamouchti</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <script src="js/theme.js?v=jour-nuit-1"></script>
-  <link rel="stylesheet" href="css/style.css?v=jour-nuit-1">
-  <link rel="stylesheet" href="css/animations.css?v=jour-nuit-1">
-  <link rel="stylesheet" href="css/theme.css?v=jour-nuit-1">
+  <script src="js/securite.js?v=terminal-1"></script>
+  <script src="js/theme.js?v=terminal-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=terminal-1">
+  <link rel="stylesheet" href="css/animations.css?v=terminal-1">
+  <link rel="stylesheet" href="css/theme.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
   <script src="js/vendor/react-portfolio.js" defer></script>
-  <script src="js/animations.js?v=jour-nuit-1" defer></script>
-  <script src="js/navigation.js?v=jour-nuit-1" defer></script>
+  <script src="js/animations.js?v=terminal-1" defer></script>
+  <script src="js/navigation.js?v=terminal-1" defer></script>
+  <script src="js/effets.js?v=terminal-1" defer></script>
 </head>
 <body>
   <a class="aller-contenu" href="#contenu">Aller au contenu</a>
@@ -28,7 +35,7 @@
         <li><a href="index.html#parcours">Parcours</a></li>
         <li><a href="index.html#competences">Compétences</a></li>
         <li><a href="index.html#projets">Projets</a></li>
-        <li><a href="veille.html">Veille</a></li>
+        <li><a href="veille.html">Veilles</a></li>
         <li><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
@@ -45,11 +52,7 @@
       <section><h2>Comment le code est organisé</h2><p><code>index.html</code> contient les champs et les zones de résultat. <code>style.css</code> met en forme l’interface. <code>script.js</code> réagit aux boutons et met à jour le texte des résultats.</p><p>La fonction de calcul parcourt un tableau de tranches. Pour chacune, elle applique le taux à la partie du revenu concernée. Le calcul et l’affichage sont répartis entre plusieurs fonctions courtes.</p></section>
       <section><h2>Les limites du prototype</h2><p>Le modèle simplifie la situation fiscale et utilise un barème ancien. Le revenu brut saisi n’est pas, à lui seul, une base suffisante pour calculer un impôt réel. Les emplacements publicitaires visibles font partie de la maquette.</p><p>Cette fiche décrit le fonctionnement du projet ; elle ne constitue pas une validation du calcul fiscal.</p></section>
     </div>
-    <div class="encadre"><p>Le dépôt et une éventuelle démonstration publique seront ajoutés lorsqu’un lien sera disponible.</p></div>
-    <div class="boutons navigation-projets">
-<a class="bouton" href="index.html#projets">← Tous les projets</a><a class="bouton" href="projet-eyes-contact.html">Projet suivant <span aria-hidden="true">→</span></a>
-   <a class="bouton" href="https://ilyes-hamouchti.github.io/simmu-impot/">Consulter le site <span aria-hidden="true">↗</span></a></div>
-</div>
+        <div class="boutons navigation-projets"><a class="bouton bouton-principal" href="https://ilyes-hamouchti.github.io/simmu-impot/">Consulter le site <span aria-hidden="true">↗</span></a><a class="bouton" href="index.html#projets">← Tous les projets</a><a class="bouton" href="projet-eyes-contact.html">Projet suivant <span aria-hidden="true">→</span></a></div>
   </main>
   <footer class="pied-page"><div class="pied-interieur conteneur"><a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a><p>© 2026 Ilyes Hamouchti · Portfolio personnel</p><div class="pied-liens"><a href="mentions-legales.html">Mentions légales</a><a href="#contenu">Retour en haut ↑</a></div></div></footer>
 </body>

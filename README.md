@@ -4,7 +4,7 @@ Site personnel en HTML et CSS, avec des composants React pour la navigation et l
 
 ## État de cette version
 
-Il s’agit d’un aperçu de travail. Le thème spatial et futuriste sobre a été confirmé. Les données d’alternance, les contributions aux projets et certaines coordonnées attendent encore confirmation. Les notes signalées dans les pages doivent être remplacées avant publication. Le CV IPSSI actualisé n’est pas encore présent : l’ancien CV n’est pas distribué.
+Version « terminal » du 30 novembre 2026 : thème sombre néon avec terminal interactif, effet glitch, pluie de code animée, CV dynamique (affichage et téléchargement animés), dépôts GitHub en direct, citation tech du jour et deux veilles technologiques séparées (React et Node.js). L’alternance en cours à La Poste Groupe et le nouveau CV IPSSI sont intégrés.
 
 ## Ouvrir le site
 
@@ -14,21 +14,31 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Présentation, parcours, compétences, projets et contact |
+| `index.html` | Accueil (terminal), à propos et CV, parcours et alternance, compétences, projets, dépôts GitHub, veilles, citation, contact |
+| `veille.html` | Page commune des deux veilles et méthode de veille |
+| `veille-react.html` | Veille n°1 : React (front-end), couleur cyan |
+| `veille-nodejs.html` | Veille n°2 : Node.js (back-end), couleur verte |
 | `projet-simmu-impot.html` | Fiche détaillée de Simmu-Impôt |
 | `projet-eyes-contact.html` | Fiche détaillée d’EYE’s.Contact |
-| `veille.html` | Méthode et journal de veille React / Node.js |
-| `mentions-legales.html` | Informations de publication à finaliser |
-| `css/style.css` | Couleurs, mise en page et version mobile |
-| `css/animations.css` | Orbite, apparitions, survols et réduction des mouvements |
+| `mentions-legales.html` | Informations de publication, données et sécurité |
+| `css/style.css` | Couleurs du mode nuit, mise en page et version mobile |
+| `css/animations.css` | Apparitions, survols et réduction des mouvements |
 | `css/theme.css` | Palette jour, bouton soleil/lune et fondu entre les thèmes |
+| `css/terminal.css` | Thème terminal : terminal, glitch, CV, GitHub, jauges, veilles, citation |
+| `js/securite.js` | Protections : anti-clickjacking, liens externes sécurisés |
 | `js/navigation.js` | Composants React Navigation et BoutonAnimations, menu mobile et section active |
 | `js/animations.js` | Hook React useMouvements : apparitions, activation et pause |
 | `js/theme.js` | Thème initial, hook React useTheme et mémorisation du choix |
+| `js/effets.js` | Barre de lecture, pluie de code, glitch, titres décodés, jauges, halo |
+| `js/terminal.js` | Terminal de l’accueil : frappe animée puis commandes interactives |
+| `js/cv.js` | Affichage du CV dans une fenêtre et téléchargement avec progression |
+| `js/github.js` | Dépôts publics chargés depuis l’API GitHub |
+| `js/citation.js` | Citation tech du jour |
 | `js/vendor/` | Bibliothèque React préparée et licences MIT ; ne pas modifier son code minifié |
 | `scripts/` et `package.json` | Outils facultatifs pour reconstruire la bibliothèque React locale |
-| `assets/images/` | Photo, captures réelles, illustration et favicon SVG |
-| `assets/documents/` | Emplacement du seul CV à publier : le CV IPSSI actualisé |
+| `assets/images/` | Photo de profil, captures des projets et favicon SVG |
+| `assets/documents/` | CV en PDF (`cv-ilyes-hamouchti.pdf`) et son aperçu (`cv-apercu.jpg`) |
+| `.well-known/security.txt` | Contact pour signaler un problème de sécurité |
 
 Le header et le footer sont présents dans chaque page HTML pour que les liens restent disponibles sans JavaScript. Modifier leurs liens dans toutes les pages lorsqu’ils changent. React lit les liens de l’en-tête dans ce HTML, puis rend la navigation interactive avec le même composant sur les cinq pages. Le contenu principal et le footer restent en HTML.
 
@@ -40,7 +50,7 @@ Un titre principal utilise `<h1>`. Les grandes sections utilisent `<h2>` et leur
 
 ## Changer les couleurs
 
-Les variables placées au début de `css/style.css` contrôlent les couleurs du mode nuit : `--fond`, `--surface`, `--texte`, `--texte-secondaire`, `--accent` et `--bordure`. Leurs valeurs pour le mode jour sont dans `css/theme.css`. Les variables `--orbite-…` adaptent aussi l’illustration au thème. Modifier les deux palettes en conservant un contraste suffisant pour les textes.
+Les variables placées au début de `css/style.css` contrôlent les couleurs du mode nuit : `--fond`, `--surface`, `--texte`, `--texte-secondaire`, `--accent` et `--bordure`. Leurs valeurs pour le mode jour sont dans `css/theme.css`. Les couleurs du glitch sont `--glitch-1` et `--glitch-2`. Modifier les deux palettes en conservant un contraste suffisant pour les textes.
 
 Les polices utilisent celles de l’appareil du visiteur. Il n’y a aucun téléchargement de polices depuis un service tiers. Le rendu typographique peut légèrement varier selon le système.
 
@@ -53,26 +63,46 @@ Les polices utilisent celles de l’appareil du visiteur. Il n’y a aucun tél�
 5. Dans `index.html`, dupliquer un `<article class="projet-apercu">` et corriger ses deux liens.
 6. Ajouter seulement les liens de dépôt ou de démonstration qui existent. Ne pas remplacer un lien manquant par `href="#"`.
 
-## Compléter la veille
+## Compléter une veille
 
-Dans `veille.html`, dupliquer un `<article class="journal-article">`. Renseigner le titre, la technologie, le statut, la date de publication, la date de consultation, le résumé personnel, l’intérêt pour la formation et le lien direct vers la source.
+Les deux veilles sont séparées : `veille-react.html` pour React et `veille-nodejs.html` pour Node.js. Dans la bonne page, dupliquer un `<article class="journal-article">`. Renseigner le titre, le statut, la date de publication, la date de consultation, le résumé personnel, l’intérêt pour la formation et le lien direct vers la source. Mettre ensuite à jour le nombre d’entrées affiché sur les cartes de `veille.html`.
 
-Comparer la date de l’article et la version de la documentation. Une fonction présentée comme expérimentale dans un ancien article peut être devenue stable. Une proposition d’exercice reste « À essayer » jusqu’à sa réalisation effective.
+Comparer la date de l’article et la version de la documentation. Une proposition d’exercice reste « À essayer » jusqu’à sa réalisation effective. Ne pas modifier la date de consultation d’une entrée sans retourner lire la source.
 
-Ne pas modifier la date de consultation d’une entrée sans retourner lire la source. Pour le suivi, ajouter éventuellement une phrase datée « Essai réalisé le… » avec le résultat réellement observé.
+## Changer la photo de profil
+
+1. Préparer une photo en portrait (format 3:4 conseillé, par exemple 900 × 1200 pixels), en JPEG.
+2. **Supprimer sa localisation** : sur Windows, clic droit sur le fichier → Propriétés → Détails → « Supprimer les propriétés et les informations personnelles ». Sur iPhone, désactiver « Position » dans les options avant de partager. Une photo de téléphone contient sinon les coordonnées GPS du lieu de prise de vue.
+3. La nommer exactement `ilyes-hamouchti.jpeg` et remplacer le fichier existant dans `assets/images/`.
+4. Si les proportions sont différentes de 900 × 1200, ouvrir `index.html`, rechercher `ilyes-hamouchti.jpeg` et corriger `width` et `height` avec les dimensions réelles. Le cadrage se règle dans `css/style.css` avec `object-position` dans la règle `.portrait img` (par exemple `center 30%` pour remonter le visage).
+
+Pour utiliser un autre nom de fichier, modifier simplement l’attribut `src` de cette même balise `<img>`.
 
 ## Remplacer le CV
 
-Placer le CV IPSSI actualisé dans `assets/documents/cv-ilyes-hamouchti.pdf`. Dans la section `id="cv"`, remplacer la note de travail par ces deux liens :
+Remplacer `assets/documents/cv-ilyes-hamouchti.pdf` par le nouveau PDF en gardant **le même nom** : les boutons n’ont pas besoin d’être modifiés. Mettre aussi à jour l’aperçu `assets/documents/cv-apercu.jpg` (une capture de la première page, 900 pixels de large) et la date « version novembre 2026 » dans la section `id="cv"` de `index.html`.
 
-```html
-<a class="bouton" href="assets/documents/cv-ilyes-hamouchti.pdf">Consulter mon CV</a>
-<a class="bouton bouton-principal"
-   href="assets/documents/cv-ilyes-hamouchti.pdf"
-   download="CV-Ilyes-Hamouchti.pdf">Télécharger mon CV</a>
-```
+« Afficher le CV » ouvre une fenêtre façon terminal : journal de chargement, barre de progression réelle, vérification que le fichier est bien un PDF, puis apparition du document avec un balayage. Le PDF est affiché si le navigateur sait le lire ; sinon l’aperçu image est montré, avec les boutons « Nouvel onglet » et « Télécharger ». « Télécharger » remplit le bouton au fil du téléchargement puis confirme l’enregistrement. Sans JavaScript ou en ouvrant le site par double-clic, ces boutons restent de simples liens vers le PDF. L’adresse `index.html#cv-ouvrir` ouvre directement le CV.
 
-Ces liens ne sont à insérer que lorsque le fichier est présent et actualisé. Garder un nom stable permet de remplacer le PDF sans modifier les liens. Ne pas mettre l’ancien CV dans le dossier publié.
+## Le terminal, les API et les effets
+
+- **Terminal** : il tape la présentation écrite dans le HTML, puis accepte les commandes `help`, `whoami`, `alternance`, `competences`, `projets`, `cv`, `veille`, `github`, `contact`, `theme`, `date` et `clear` (flèches ↑ ↓ pour l’historique, Tab pour compléter). Pour ajouter une commande, compléter l’objet `commandes` dans `js/terminal.js`.
+- **API GitHub** : `js/github.js` affiche les dépôts publics les plus récents et le dernier push, sans clé (lecture seule). Les réponses sont gardées 15 minutes dans l’onglet. Si GitHub ne répond pas (limite de 60 requêtes par heure et par visiteur), une sélection de dépôts est affichée.
+- **Citation du jour** : la liste est dans `js/citation.js`, sans service tiers, pour garder une politique de sécurité stricte.
+- **Effets** : pluie de code, glitch, titres décodés, jauges, halo et barre de lecture sont dans `js/effets.js`. Ils s’arrêtent avec le bouton « Animations Ⅱ », quand l’onglet est masqué, et respectent le réglage « réduire les animations » de l’appareil.
+
+## Sécurité
+
+Le site est statique (ni serveur applicatif, ni base de données, ni formulaire), ce qui supprime la plupart des attaques classiques. En plus :
+
+- chaque page déclare une **politique de sécurité du contenu (CSP)** : seuls les fichiers du site et `api.github.com` sont autorisés ; aucun script en ligne ni `eval` ; aucun formulaire ne peut envoyer de données ;
+- `js/securite.js` empêche l’affichage du site dans le cadre d’un autre site (clickjacking) et ajoute `noopener noreferrer` aux liens externes ;
+- les données venant de GitHub et la saisie du terminal sont insérées uniquement comme du texte (`textContent`), jamais comme du HTML, et les liens reçus sont vérifiés (`https://github.com` uniquement) ;
+- le CV téléchargé est contrôlé (type et signature `%PDF`) ;
+- aucune clé d’API, aucun cookie, aucun outil de suivi ;
+- les métadonnées GPS de la photo ont été supprimées.
+
+GitHub Pages ne permet pas d’ajouter des en-têtes HTTP : la CSP est donc placée dans une balise `<meta>` de chaque page. **Lors de l’ajout d’une page, copier tout le `<head>` d’une page existante.** Dans les réglages du dépôt (Settings → Pages), cocher « Enforce HTTPS ».
 
 ## Comment fonctionne le menu
 
@@ -84,7 +114,7 @@ La fonction `h(...)` est un nom court pour `React.createElement(...)`. Par exemp
 
 ## Comment fonctionnent les animations
 
-L’accueil contient une illustration SVG directement dans le HTML. Le satellite effectue un tour en 24 secondes, l’anneau en pointillés tourne plus lentement et les étoiles varient doucement en opacité. Les durées et les mouvements se modifient dans `css/animations.css`, avec les règles `animation` et `@keyframes`.
+L’accueil affiche une pluie de caractères dessinée dans un `<canvas>` derrière le titre et le terminal. Elle n’est dessinée que lorsque l’accueil est visible, à environ 18 images par seconde. Les durées des autres mouvements se modifient dans `css/animations.css` et `css/terminal.css`, avec les règles `animation` et `@keyframes`.
 
 Les titres de l’accueil arrivent successivement. Un `IntersectionObserver` ajoute la classe `revele` quand une section entre dans l’écran. Cette classe lance une courte apparition, puis disparaît à la fin du mouvement. Chaque bloc n’est animé qu’une fois par chargement. Le texte reste accessible sans JavaScript ; aucune section n’attend un script pour devenir lisible.
 
@@ -108,7 +138,7 @@ Le fond, les textes, les bordures et l’illustration changent progressivement d
 
 Le mode nuit est le choix initial. La préférence est enregistrée dans `localStorage` sous la clé `portfolio-ilyes-theme` pour la retrouver après rechargement ou en changeant de page. Seules les valeurs `jour` et `nuit` sont stockées, sans envoi vers un serveur. Si le stockage est bloqué, le bouton fonctionne pour la page courante. Les mentions légales décrivent cette préférence locale.
 
-Les chemins CSS et JavaScript portent un suffixe de version `?v=jour-nuit-1` pour éviter de réutiliser les anciens fichiers du cache. Si une future modification semble absente malgré une actualisation, changer ce suffixe dans les cinq pages.
+Les chemins CSS et JavaScript portent un suffixe de version `?v=terminal-1` pour éviter de réutiliser les anciens fichiers du cache. Si une future modification semble absente malgré une actualisation, changer ce suffixe dans les sept pages.
 
 ## Préparer GitHub Pages
 
