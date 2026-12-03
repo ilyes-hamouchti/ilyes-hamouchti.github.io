@@ -95,14 +95,19 @@ Remplacer `assets/documents/cv-ilyes-hamouchti.pdf` par le nouveau PDF en gardan
 
 Le site est statique (ni serveur applicatif, ni base de données, ni formulaire), ce qui supprime la plupart des attaques classiques. En plus :
 
-- chaque page déclare une **politique de sécurité du contenu (CSP)** : seuls les fichiers du site et `api.github.com` sont autorisés ; aucun script en ligne ni `eval` ; aucun formulaire ne peut envoyer de données ;
+- chaque page déclare une **politique de sécurité du contenu (CSP)** : seuls les fichiers du site et `api.github.com` sont autorisés ; aucun script en ligne ni `eval` ; aucun formulaire ne peut envoyer de données ; aucun cadre (`frame-src 'none'`) ; **Trusted Types** obligatoires (`require-trusted-types-for 'script'`), ce qui bloque toute écriture de HTML brut par un script ; `upgrade-insecure-requests` force le HTTPS ;
 - `js/securite.js` empêche l’affichage du site dans le cadre d’un autre site (clickjacking) et ajoute `noopener noreferrer` aux liens externes ;
 - les données venant de GitHub et la saisie du terminal sont insérées uniquement comme du texte (`textContent`), jamais comme du HTML, et les liens reçus sont vérifiés (`https://github.com` uniquement) ;
 - le CV téléchargé est contrôlé (type et signature `%PDF`) ;
 - aucune clé d’API, aucun cookie, aucun outil de suivi ;
-- les métadonnées GPS de la photo ont été supprimées.
+- les métadonnées GPS de la photo ont été supprimées ;
+- le CV public ne contient ni adresse postale ni numéro de téléphone (texte réellement retiré du PDF, pas seulement masqué) ;
+- **publication par GitHub Actions** (`.github/workflows/pages.yml`) : seuls les pages, `assets`, `css`, `js` et `.well-known` sont mis en ligne ; `README.md`, `VERIFICATIONS.md`, `package.json`, `pnpm-lock.yaml`, `scripts/` et `.gitignore` ne sont plus accessibles depuis le site ;
+- les actions GitHub sont **épinglées par empreinte (SHA)** avec des droits minimaux, et **Dependabot** (`.github/dependabot.yml`) surveille actions et paquets npm ;
+- `SECURITY.md` et `.well-known/security.txt` indiquent comment signaler une faille (e-mail ou signalement privé GitHub) ;
+- dans le dépôt : analyse des secrets, protection à l'envoi, alertes Dependabot, signalement privé des failles, et règle interdisant la suppression ou la réécriture forcée de la branche `main`.
 
-GitHub Pages ne permet pas d’ajouter des en-têtes HTTP : la CSP est donc placée dans une balise `<meta>` de chaque page. **Lors de l’ajout d’une page, copier tout le `<head>` d’une page existante.** Dans les réglages du dépôt (Settings → Pages), cocher « Enforce HTTPS ».
+GitHub Pages ne permet pas d’ajouter des en-têtes HTTP : la CSP est donc placée dans une balise `<meta>` de chaque page. **Lors de l’ajout d’une page, copier tout le `<head>` d’une page existante, et l’ajouter si besoin à la liste des fichiers copiés dans `.github/workflows/pages.yml`** (les pages `projet-*.html` et `veille*.html` sont déjà prises en compte). Dans Settings → Pages, la source est « GitHub Actions » et HTTPS est imposé.
 
 ## Comment fonctionne le menu
 

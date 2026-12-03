@@ -1,4 +1,6 @@
 Contact: mailto:ilyes.hamouchti@gmail.com
+Contact: https://github.com/ilyes-hamouchti/portfolio/security/advisories/new
 Expires: 2027-11-30T00:00:00.000Z
 Preferred-Languages: fr, en
+Policy: https://github.com/ilyes-hamouchti/portfolio/blob/main/SECURITY.md
 Canonical: https://ilyes-hamouchti.github.io/portfolio/.well-known/security.txt
