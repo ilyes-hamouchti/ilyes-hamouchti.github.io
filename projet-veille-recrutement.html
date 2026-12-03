@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06090d">
+  <meta name="description" content="Veille et candidatures automatisées : un assistant qui trouve les offres de colonies et de séjours de vacances, les note, prépare et envoie des candidatures personnalisées depuis Gmail et suit les réponses.">
+  <title>Veille et candidatures automatisées — Ilyes Hamouchti</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="js/securite.js?v=terminal-1"></script>
+  <script src="js/theme.js?v=terminal-1"></script>
+  <link rel="stylesheet" href="css/style.css?v=terminal-1">
+  <link rel="stylesheet" href="css/animations.css?v=terminal-1">
+  <link rel="stylesheet" href="css/theme.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
+  <script src="js/vendor/react-portfolio.js" defer></script>
+  <script src="js/animations.js?v=terminal-1" defer></script>
+  <script src="js/navigation.js?v=terminal-1" defer></script>
+  <script src="js/effets.js?v=terminal-1" defer></script>
+</head>
+<body>
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <nav class="navigation conteneur" aria-label="Navigation principale">
+      <a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a>
+      <div class="commandes-navigation">
+        <button class="bouton-mouvement" type="button" hidden aria-label="Mettre les animations en pause">Animations Ⅱ</button>
+        <button class="menu-bouton" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>Menu</button>
+      </div>
+      <ul class="liens-navigation" id="menu-principal">
+        <li><a href="index.html#a-propos">À propos</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="veille.html">Veilles</a></li>
+        <li><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="conteneur" tabindex="-1">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="index.html#projets">← Retour aux projets</a></nav>
+
+    <header class="page-intro">
+      <p class="repere">Projet 03 / Automatisation et IA</p>
+      <h1>Veille et candidatures automatisées</h1>
+      <p>Un assistant qui trouve les offres de colonies et de séjours de vacances, les note selon mon profil, prépare et envoie des candidatures personnalisées depuis Gmail avec mon CV, puis suit les réponses des recruteurs. Projet conçu et piloté par moi, développé avec l’assistant IA Claude.</p>
+      <ul class="technologies" aria-label="Technologies">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Base NoSQL temps réel</li>
+        <li>Gmail (MCP)</li>
+        <li>IA Claude</li>
+        <li>Tâche planifiée</li>
+      </ul>
+    </header>
+
+    <figure class="grand-visuel">
+      <img src="assets/images/veille-recrutement.jpg" width="1500" height="844" alt="Tableau de bord de l’application : indicateurs, graphique des 14 derniers jours et liste À faire">
+      <figcaption>Le tableau de bord : annonces trouvées, candidatures envoyées, réponses, taux de réponse et actions à faire. Données réelles anonymisées.</figcaption>
+    </figure>
+
+    <div class="fiche-grille">
+      <section>
+        <h2>L’objectif</h2>
+        <p>Animateur BAFA depuis 2022 et en BTS SIO en alternance, je ne peux partir en séjour que pendant les vacances scolaires. Pour Noël 2026, je cherchais une mission du 19 décembre au 3 janvier, de préférence en colonie au ski. Les annonces sont éparpillées sur une dizaine de sites et dans des groupes Facebook, beaucoup ne correspondent pas à mes dates, et chaque candidature demande un e-mail personnalisé avec le CV.</p>
+        <p>Mon objectif : automatiser la recherche et la préparation des candidatures, en gardant le contrôle sur tout ce qui part en mon nom.</p>
+      </section>
+      <section>
+        <h2>Ce que fait l’application</h2>
+        <ul>
+          <li>Veille automatique deux fois par jour (8 h 10 et 19 h 10) sur les sites d’emploi, les sites des organismes et mes alertes e-mail</li>
+          <li>Score sur 100 pour chaque annonce, avec trois raisons lisibles (dates, poste, ski, public, hébergement)</li>
+          <li>E-mail de candidature différent pour chaque organisme, CV joint automatiquement</li>
+          <li>Envoi depuis mon Gmail avec limite par jour, délai entre deux envois, anti-doublon et pause en un clic</li>
+          <li>Lecture des réponses, classement automatique et relance après trois jours sans réponse</li>
+          <li>Tableau de bord, filtres, import d’une publication collée et journal de tous les événements</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Ma démarche</h2>
+        <p>J’ai mené ce projet comme un chef de projet qui travaille avec un développeur. J’ai exprimé le besoin, découpé le travail en tâches, défini les règles (barème, limites d’envoi, relances) et fourni mes données réelles. L’assistant IA Claude exécutait : code de l’application, instructions de la veille, recherches, brouillons d’e-mails.</p>
+        <p>De mon côté, je vérifiais tout : relecture des e-mails avant les premiers envois, contrôle des annonces trouvées, lecture des comptes rendus de la veille, tests de chaque version, puis correction des règles quand le résultat ne me convenait pas.</p>
+      </section>
+      <section>
+        <h2>Comment c’est construit</h2>
+        <p>Trois briques partagent une base de données documentaire : la <strong>veille</strong>, une tâche planifiée qui cherche, trie, prépare les brouillons et suit les réponses sans jamais envoyer d’e-mail ; la <strong>base</strong>, avec les collections annonces, candidatures, recherches, journal, profil et réglages ; et l’<strong>application web</strong>, une page HTML, CSS et JavaScript sans framework, mise à jour en temps réel, qui envoie les candidatures via le connecteur Gmail.</p>
+        <p>Le code est découpé en sections commentées : utilitaires, accès aux données, calcul du score, appels à l’IA avec solutions de secours, Gmail, envoi automatique et écrans.</p>
+      </section>
+      <section>
+        <h2>Sécurité</h2>
+        <ul>
+          <li>Cinq contrôles avant chaque envoi : connecteur disponible, adresse valide, annonce non expirée, pas de doublon, limite du jour</li>
+          <li>Échappement du HTML contre les injections (XSS), liens https uniquement</li>
+          <li>Protection contre l’injection de prompt : le contenu des pages et des e-mails reste une donnée, jamais un ordre</li>
+          <li>Écritures conditionnées à la version des documents, base privée, données publiées anonymisées</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Résultats et limites</h2>
+        <p>Après trois jours (bilan au 3 décembre 2026) : 26 annonces analysées, 13 pertinentes, 8 candidatures envoyées, 4 réponses (taux de réponse de 50 %).</p>
+        <p>Limites : les groupes Facebook ne sont pas lisibles par programme, donc je passe par leurs notifications e-mail et je contacte les auteurs moi-même ; l’envoi ne se fait que quand l’application est ouverte, par choix, pour garder la main.</p>
+      </section>
+    </div>
+
+    <figure class="grand-visuel">
+      <img src="assets/images/veille-recrutement-architecture.jpg" width="1500" height="472" alt="Schéma de l’architecture : sources d’annonces, veille automatique, base de données, application web, Gmail et recruteurs" loading="lazy">
+      <figcaption>L’architecture : la veille écrit dans la base, l’application lit la base en temps réel et c’est elle seule qui envoie, selon mes réglages.</figcaption>
+    </figure>
+    <figure class="grand-visuel">
+      <img src="assets/images/veille-recrutement-annonces.jpg" width="1500" height="1000" alt="Liste des annonces avec leur score, leurs informations et leurs boutons d’action" loading="lazy">
+      <figcaption>Les annonces, triées par score, avec les raisons du score et les actions possibles.</figcaption>
+    </figure>
+    <figure class="grand-visuel">
+      <img src="assets/images/veille-recrutement-envoi.jpg" width="1500" height="988" alt="Fenêtre Relire et envoyer avec le destinataire, l’objet et le message modifiables" loading="lazy">
+      <figcaption>Avant l’envoi, le brouillon reste modifiable : style, objet, message, réécriture ou annulation.</figcaption>
+    </figure>
+    <figure class="grand-visuel">
+      <img src="assets/images/veille-recrutement-candidatures.jpg" width="1500" height="1000" alt="Suivi des candidatures avec statut, résumé de réponse et historique" loading="lazy">
+      <figcaption>Le suivi des candidatures : statut, résumé de la réponse du recruteur et historique daté.</figcaption>
+    </figure>
+    <figure class="grand-visuel">
+      <img src="assets/images/veille-recrutement-sombre.jpg" width="1500" height="988" alt="Tableau de bord en thème sombre" loading="lazy">
+      <figcaption>Le thème sombre suit automatiquement le réglage de l’appareil.</figcaption>
+    </figure>
+
+    <div class="boutons navigation-projets">
+      <a class="bouton bouton-principal" href="https://github.com/ilyes-hamouchti/veille-recrutement-animation">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>
+      <a class="bouton" href="assets/docs/Dossier-projet-veille-recrutement.pdf">Lire le dossier complet (PDF)</a>
+      <a class="bouton" href="index.html#projets">← Tous les projets</a>
+      <a class="bouton" href="projet-simmu-impot.html">Projet suivant <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="pied-page">
+    <div class="pied-interieur conteneur">
+      <a class="logo" href="index.html" aria-label="Ilyes Hamouchti, accueil">IH<span>.</span></a>
+      <p>© 2026 Ilyes Hamouchti · Portfolio personnel</p>
+      <div class="pied-liens">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="#contenu">Retour en haut ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
