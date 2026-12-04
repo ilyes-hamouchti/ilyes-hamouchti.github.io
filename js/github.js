@@ -18,7 +18,7 @@
   const DUREE = 15 * 60 * 1000;
   const NOMBRE = 6;
   const SECOURS = [
-    { name: 'portfolio', description: 'Ce portfolio : HTML, CSS, JavaScript et composants React.', html_url: 'https://github.com/' + utilisateur + '/portfolio', language: 'HTML' },
+    { name: 'ilyes-hamouchti.github.io', description: 'Ce portfolio : HTML, CSS, JavaScript, composants React et vue 3D three.js.', html_url: 'https://github.com/' + utilisateur + '/ilyes-hamouchti.github.io', language: 'HTML' },
     { name: 'simmu-impot', description: 'Simulation d’impôt sur le revenu avec calcul progressif dans le navigateur.', html_url: 'https://github.com/' + utilisateur + '/simmu-impot', language: 'JavaScript' },
     { name: 'Project-School', description: 'EYE’s.Contact : site de présentation d’une entreprise fictive (formation IPSSI).', html_url: 'https://github.com/' + utilisateur + '/Project-School', language: 'CSS' }
   ];

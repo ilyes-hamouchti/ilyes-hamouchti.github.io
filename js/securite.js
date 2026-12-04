@@ -48,6 +48,6 @@
   // 3. Petit message pour les curieux qui ouvrent la console.
   try {
     console.info('%c>_ ilyes@portfolio', 'color:#b8f53d;font:bold 14px monospace',
-      '\nCurieux ? Le code source est sur https://github.com/ilyes-hamouchti/portfolio');
+      '\nCurieux ? Le code source est sur https://github.com/ilyes-hamouchti/ilyes-hamouchti.github.io');
   } catch { /* console indisponible */ }
 })();
