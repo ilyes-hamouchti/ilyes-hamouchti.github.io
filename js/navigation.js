@@ -30,6 +30,13 @@
     pageActuelle: lien.getAttribute('aria-current')
   }));
 
+  // Le bouton « Animations » n'a de sens que s'il y a quelque chose à mettre en pause :
+  // la pluie de code de l'accueil, la scène 3D d'ATLAS ou une autre animation continue.
+  // Sur les pages sans animation continue, il n'est pas affiché.
+  const animationContinue = Boolean(
+    document.querySelector('.pluie-code, .animation-continue, [data-animation-continue]')
+  );
+
   // Composant bouton pour contrôler les animations.
   function BoutonAnimations({ mouvements }) {
     return h('button', {
@@ -149,7 +156,7 @@
       ),
       h('div', { className: 'commandes-navigation' },
         h(BoutonTheme, { theme }),
-        h(BoutonAnimations, { mouvements }),
+        animationContinue ? h(BoutonAnimations, { mouvements }) : null,
         h('button', {
           className: 'menu-bouton', type: 'button', hidden: large, ref: boutonMenu,
           'aria-controls': 'menu-principal', 'aria-expanded': large || ouvert,

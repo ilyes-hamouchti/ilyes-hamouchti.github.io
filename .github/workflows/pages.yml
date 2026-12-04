@@ -33,7 +33,9 @@ jobs:
         run: |
           set -eu
           mkdir -p _site
-          cp index.html mentions-legales.html projet-*.html veille*.html .nojekyll _site/
+          cp index.html 404.html mentions-legales.html projet-*.html veille*.html robots.txt sitemap.xml site.webmanifest .nojekyll _site/
+          # Fichier de validation Google Search Console, s'il a été ajouté
+          cp google*.html _site/ 2>/dev/null || true
           cp -R assets css js .well-known _site/
 
       - name: Configurer GitHub Pages
