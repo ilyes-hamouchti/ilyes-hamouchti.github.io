@@ -125,7 +125,7 @@ Chaque page porte, entre les commentaires `<!-- SEO:debut -->` et `<!-- SEO:fin 
 
 - `sitemap.xml` liste les pages à indexer ; `robots.txt` l’annonce ; `404.html` remplace la page d’erreur de GitHub (non indexée) ; `site.webmanifest` décrit les icônes.
 - Pour une nouvelle page : copier son bloc SEO d’une page voisine, changer l’adresse, le titre, la description et l’image, puis l’ajouter à `sitemap.xml`.
-- Le site est publié à la racine du domaine, `https://ilyes-hamouchti.github.io/` (dépôt `ilyes-hamouchti.github.io`) : `robots.txt` et `sitemap.xml` y sont lus directement par les moteurs. Le plan du site est aussi déclaré dans **Google Search Console** et **Bing Webmaster Tools**.
+- Le site est publié à la racine du domaine, `https://ilyes-hamouchti.github.io/` (dépôt `ilyes-hamouchti.github.io`) : `robots.txt` et `sitemap.xml` y sont lus directement par les moteurs. Le plan du site est aussi déclaré dans **Google Search Console** (validation par le fichier `google79aca5839c868286.html`) et **Bing Webmaster Tools** (balise `msvalidate.01` de l’accueil) : ne supprimer ni l’un ni l’autre, sinon la propriété n’est plus confirmée.
 - Les anciennes adresses `…/portfolio/…` (avant le 4 décembre 2026) arrivent sur `404.html`, dont le script `js/redirection.js` renvoie vers la même page à la racine.
 
 ## Comment fonctionne le menu
