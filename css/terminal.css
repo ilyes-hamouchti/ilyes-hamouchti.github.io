@@ -107,6 +107,59 @@
 .terminal-aide { margin-top: .9rem; font: .72rem var(--police-repere); color: var(--texte-secondaire); text-align: right; }
 .terminal-aide kbd { padding: .05rem .35rem; border: 1px solid var(--bordure); border-radius: 3px; font: inherit; color: var(--accent); }
 
+/* Terminal-assistant (terminal.js v2) : suggestions, réflexion, autocomplétion fantôme. */
+.terminal { --term-alerte: #ffc857; }
+.terminal-etat {
+  margin-left: auto; flex: none; padding: .1rem .5rem; border: 1px solid #2b3a2a; border-radius: 999px;
+  color: var(--term-accent); font-size: .68rem;
+}
+.terminal-etat::before { content: '● '; }
+.animations-pretes:not(.animations-en-pause) .terminal-etat::before { animation: clignote 2.4s steps(1) infinite; }
+.terminal .alerte { color: var(--term-alerte); }
+.terminal .saisie-passee { color: #f2fbe9; }
+.terminal .logo { color: var(--term-accent); text-shadow: 0 0 8px #b8f53d55; }
+.terminal .barre { color: var(--term-accent); letter-spacing: -.05em; }
+.terminal .roue { color: var(--term-info); }
+.terminal .reflexion { opacity: .9; }
+.terminal a:hover { color: var(--term-accent); }
+.terminal a:focus-visible, .terminal .puce:focus-visible { outline: 2px solid var(--term-accent); outline-offset: 2px; }
+.terminal-historique > .ligne:has(.invite) { margin-top: .45rem; }
+
+/* Les nouvelles lignes apparaissent en fondu. */
+.animations-pretes:not(.animations-en-pause) .terminal-historique > * { animation: ligne-entree .22s ease-out both; }
+@keyframes ligne-entree { from { opacity: 0; transform: translateY(4px); } }
+
+/* Puces de suggestion cliquables. */
+.terminal-suggestions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 .35rem; }
+.terminal .puce {
+  min-height: 30px; padding: .15rem .7rem; border: 1px solid #2f4a2c; border-radius: 999px;
+  background: #b8f53d0d; color: var(--term-texte); font: inherit; font-size: .74rem; cursor: pointer;
+  transition: border-color .2s, background-color .2s, color .2s, transform .2s;
+}
+.terminal .puce::before { content: '› '; color: var(--term-accent); }
+.terminal .puce:hover { border-color: var(--term-accent); background: #b8f53d1f; color: #fff; }
+.animations-pretes:not(.animations-en-pause) .terminal .puce:hover { transform: translateY(-1px); }
+
+/* Champ de saisie avec complétion « fantôme » superposée. */
+.terminal-champ { position: relative; flex: 1; min-width: 0; display: block; }
+.terminal-champ input { position: relative; z-index: 1; width: 100%; }
+.terminal-saisie input::placeholder { color: #55636c; opacity: 1; }
+.fantome {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; white-space: pre; pointer-events: none;
+  font: inherit; line-height: inherit;
+}
+.fantome-debut { color: transparent; }
+.fantome-fin { color: #5f6f79; }
+.fantome-fin::after { content: ' ⇥'; font-size: .8em; color: #3d4a52; }
+
+@media (max-width: 479px) {
+  .terminal-etat { display: none; }
+  .terminal .puce { font-size: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.mouvements-autorises) .terminal-historique > *, html:not(.mouvements-autorises) .terminal-etat::before { animation: none; }
+}
+
 .statut::before { box-shadow: 0 0 0 0 var(--accent); }
 .animations-pretes:not(.animations-en-pause) .statut::before { animation: pulsation 2s ease-out infinite; }
 @keyframes pulsation { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }

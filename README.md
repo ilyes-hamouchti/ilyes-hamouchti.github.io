@@ -30,7 +30,7 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 | `js/animations.js` | Hook React useMouvements : apparitions, activation et pause |
 | `js/theme.js` | Thème initial, hook React useTheme et mémorisation du choix |
 | `js/effets.js` | Barre de lecture, pluie de code, glitch, titres décodés, jauges, halo |
-| `js/terminal.js` | Terminal de l’accueil : frappe animée puis commandes interactives |
+| `js/terminal.js` | Terminal-assistant de l’accueil (ilyes.sh) : commandes, questions en français, audit de sécurité en direct |
 | `js/cv.js` | Affichage du CV dans une fenêtre et téléchargement avec progression |
 | `js/github.js` | Dépôts publics chargés depuis l’API GitHub |
 | `js/citation.js` | Citation tech du jour |
@@ -86,7 +86,12 @@ Remplacer `assets/documents/cv-ilyes-hamouchti.pdf` par le nouveau PDF en gardan
 
 ## Le terminal, les API et les effets
 
-- **Terminal** : il tape la présentation écrite dans le HTML, puis accepte les commandes `help`, `whoami`, `alternance`, `competences`, `projets`, `cv`, `veille`, `github`, `contact`, `theme`, `date` et `clear` (flèches ↑ ↓ pour l’historique, Tab pour compléter). Pour ajouter une commande, compléter l’objet `commandes` dans `js/terminal.js`.
+- **Terminal-assistant (ilyes.sh 2.0)** : il tape la présentation écrite dans le HTML, puis devient un assistant qu’on peut interroger de deux façons, sans aucune bibliothèque ni serveur :
+  - **en commandes** : `help`, `whoami`, `alternance`, `formation`, `experiences`, `competences [nom]`, `projets`, `ouvre <projet>`, `github`, `veille`, `cv`, `contact`, `ls`, `cat <fichier>`, `cd <section>`, `neofetch`, `history`, `date`, `theme`, `animations`, `citation`, `echo`, `clear` ;
+  - **en français** : « tu fais quoi en alternance ? », « quel est ton niveau en React ? », « comment te contacter ? ». Les questions sont comprises localement par mots-clés, avec une tolérance aux fautes de frappe (distance de Damerau-Levenshtein) et un « vouliez-vous dire… ? ». Les réponses sont lues dans la page elle-même (compétences et niveaux, projets, parcours, veilles, citation) : quand le HTML change, l’assistant suit ;
+  - **côté sécurité** : `scan` audite la page en direct (HTTPS, CSP, scripts tiers, clickjacking, Trusted Types, formulaires, cookies, liens externes) et donne un score, `csp` affiche la politique, `hash <texte>` calcule une empreinte SHA-256 et `motdepasse [n]` génère un mot de passe sans biais, tous deux avec l’API Web Crypto. `hack` simule une attaque, dont une vraie tentative d’injection `innerHTML` que Trusted Types refuse ;
+  - **ergonomie** : réponses écrites progressivement (une touche affiche tout), indicateur de réflexion, suggestions cliquables, autocomplétion fantôme (Tab ou →), historique ↑ ↓, Ctrl+L efface, Ctrl+C interrompt, Échap vide la ligne. Tout fonctionne au clavier, les réponses sont annoncées aux lecteurs d’écran et les animations respectent la réduction des mouvements ;
+  - **vie privée** : rien de ce qui est tapé ne quitte le navigateur (pas d’IA en ligne, pas de journal). Pour ajouter une commande, compléter l’objet `C` ; pour une question, ajouter une entrée à `INTENTIONS` dans `js/terminal.js`.
 - **API GitHub** : `js/github.js` affiche les dépôts publics les plus récents et le dernier push, sans clé (lecture seule). Les réponses sont gardées 15 minutes dans l’onglet. Si GitHub ne répond pas (limite de 60 requêtes par heure et par visiteur), une sélection de dépôts est affichée.
 - **Citation du jour** : la liste est dans `js/citation.js`, sans service tiers, pour garder une politique de sécurité stricte.
 - **Effets** : pluie de code, glitch, titres décodés, jauges, halo et barre de lecture sont dans `js/effets.js`. Ils s’arrêtent avec le bouton « Animations Ⅱ », quand l’onglet est masqué, et respectent le réglage « réduire les animations » de l’appareil.
@@ -143,7 +148,7 @@ Le fond, les textes, les bordures et l’illustration changent progressivement d
 
 Le mode nuit est le choix initial. La préférence est enregistrée dans `localStorage` sous la clé `portfolio-ilyes-theme` pour la retrouver après rechargement ou en changeant de page. Seules les valeurs `jour` et `nuit` sont stockées, sans envoi vers un serveur. Si le stockage est bloqué, le bouton fonctionne pour la page courante. Les mentions légales décrivent cette préférence locale.
 
-Les chemins CSS et JavaScript portent un suffixe de version `?v=terminal-1` pour éviter de réutiliser les anciens fichiers du cache. Si une future modification semble absente malgré une actualisation, changer ce suffixe dans les sept pages.
+Les chemins CSS et JavaScript portent un suffixe de version `?v=terminal-…` (par exemple `?v=terminal-2` pour le terminal) pour éviter de réutiliser les anciens fichiers du cache. Si une future modification semble absente malgré une actualisation, changer ce suffixe dans les sept pages.
 
 ## Préparer GitHub Pages
 

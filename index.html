@@ -19,12 +19,12 @@
   <link rel="stylesheet" href="css/style.css?v=terminal-1">
   <link rel="stylesheet" href="css/animations.css?v=terminal-1">
   <link rel="stylesheet" href="css/theme.css?v=terminal-1">
-  <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
+  <link rel="stylesheet" href="css/terminal.css?v=terminal-2">
   <script src="js/vendor/react-portfolio.js" defer></script>
   <script src="js/animations.js?v=terminal-1" defer></script>
   <script src="js/navigation.js?v=terminal-1" defer></script>
   <script src="js/effets.js?v=terminal-1" defer></script>
-  <script src="js/terminal.js?v=terminal-1" defer></script>
+  <script src="js/terminal.js?v=terminal-2" defer></script>
   <script src="js/cv.js?v=terminal-1" defer></script>
   <script src="js/github.js?v=terminal-1" defer></script>
   <script src="js/citation.js?v=terminal-1" defer></script>
@@ -86,11 +86,13 @@
             <div class="terminal">
               <div class="terminal-barre" aria-hidden="true">
                 <span class="pastille"></span><span class="pastille"></span><span class="pastille"></span>
-                <span class="terminal-titre">ilyes@portfolio: ~ — bash</span>
+                <span class="terminal-titre">ilyes.sh — assistant · ~/portfolio</span>
+                <span class="terminal-etat">100 % local</span>
               </div>
               <p class="sr-only">Présentation sous forme de terminal : Ilyes Hamouchti, développeur fullstack en
                 formation. Alternance en cours à La Poste Groupe en tant que gestionnaire processus national, de
-                septembre 2026 à juin 2027, au rythme d’une semaine en entreprise et d’une semaine en formation.</p>
+                septembre 2026 à juin 2027, au rythme d’une semaine en entreprise et d’une semaine en formation.
+                Le terminal accepte des commandes et des questions en français ; rien de ce qui est tapé ne quitte le navigateur.</p>
               <div class="terminal-ecran" id="terminal-ecran">
                 <div class="terminal-intro" aria-hidden="true">
                   <span class="ligne" data-commande><span class="invite">ilyes@portfolio:<b>~</b>$</span> <span
@@ -104,20 +106,21 @@
                       class="cmd">ls competences/</span></span>
                   <span class="ligne info">java  react  nodejs  javascript  php  sql  merise</span>
                   <span class="ligne" data-commande><span class="invite">ilyes@portfolio:<b>~</b>$</span> <span
-                      class="cmd">echo "Tapez help pour explorer"</span></span>
-                  <span class="ligne sortie">Tapez <span class="succes">help</span> pour explorer ↓</span>
+                      class="cmd">echo "Posez-moi une question"</span></span>
+                  <span class="ligne sortie">Tapez <span class="succes">help</span> ou posez-moi une question ↓</span>
                 </div>
                 <div class="terminal-historique"></div>
                 <div class="terminal-saisie" hidden>
                   <label for="terminal-commande">ilyes@portfolio:~$</label>
                   <input id="terminal-commande" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
-                    spellcheck="false" maxlength="60" enterkeyhint="send" aria-describedby="terminal-aide">
+                    spellcheck="false" maxlength="120" enterkeyhint="send" aria-describedby="terminal-aide"
+                    placeholder="posez une question ou tapez help">
                 </div>
               </div>
               <div class="sr-only" id="terminal-annonce" aria-live="polite"></div>
             </div>
-            <p class="terminal-aide" id="terminal-aide" hidden>Terminal interactif : essayez <kbd>help</kbd>,
-              <kbd>cv</kbd>, <kbd>alternance</kbd> ou <kbd>projets</kbd>.</p>
+            <p class="terminal-aide" id="terminal-aide" hidden>Commandes ou questions : essayez <kbd>help</kbd>,
+              <kbd>scan</kbd> ou « ton niveau en React ? » · <kbd>Tab</kbd> complète, <kbd>↑</kbd> rappelle.</p>
           </div>
         </div>
         <div class="accueil-bas">
