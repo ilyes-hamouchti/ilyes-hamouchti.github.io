@@ -5,6 +5,7 @@
 - Les anciennes adresses `/portfolio/…` sont renvoyées vers la même page à la racine par `404.html` et `js/redirection.js` (testé localement, puis en ligne : `/portfolio/projet-atlas.html` mène bien à `/projet-atlas.html`).
 - En ligne : `https://ilyes-hamouchti.github.io/` sert l’accueil avec la carte ATLAS ; `sitemap.xml` (8 adresses, `application/xml`) et `robots.txt` répondent à la racine.
 - Google Search Console : propriété `https://ilyes-hamouchti.github.io/` validée par fichier (`google79aca5839c868286.html`, à ne pas supprimer), plan du site envoyé, indexation demandée pour l’accueil et la page ATLAS.
+- CV publié : lien « Portfolio » mis à jour vers `https://ilyes-hamouchti.github.io/` et lien LinkedIn en https ; toujours sans téléphone ni adresse postale (seule la ville est indiquée), rendu identique.
 - Bing Webmaster Tools : site validé par la balise `msvalidate.01` de l’accueil (à ne pas supprimer, elle est générée par le script SEO), plan du site envoyé.
 
 # Vérifications du référencement, 4 décembre 2026
