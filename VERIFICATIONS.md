@@ -1,3 +1,14 @@
+# Vérifications du projet ATLAS, 4 décembre 2026
+
+- Les neuf pages ont été ouvertes dans Chromium à 320, 768 et 1440 pixels (27 contrôles) : aucune erreur console, aucune violation de la politique de sécurité (CSP, Trusted Types) et aucun débordement horizontal. Tous les liens locaux pointent vers un fichier existant.
+- Fiche ATLAS : la scène 3D s’affiche (WebGL) sur ordinateur et sur téléphone ; le clic sur un module, sur une étiquette ou sur une étape du parcours met à jour la fiche. Sur petit écran, seule l’étiquette du module choisi est affichée pour rester lisible.
+- Bouton « Animations » : présent seulement sur l’accueil et la fiche ATLAS. Sur la fiche ATLAS, la scène bouge avant la pause, reste figée pendant la pause (deux captures identiques) et repart après « Reprendre ».
+- Thème jour : la scène garde ses couleurs sombres d’origine, comme une capture ; le reste de la page suit le thème.
+- three.js r128 et ses commandes d’orbite sont servis depuis `js/vendor/` (aucun CDN), avec la licence MIT. Le script de la scène n’utilise pas `innerHTML`.
+- Captures de l’application ATLAS : données de démonstration fictives produites par l’intégration continue d’ATLAS ; les écrans qui montrent des réglages internes ou des journaux (risque, paramètres, serveur, intelligence) ne sont pas publiés. Métadonnées des images supprimées.
+- Dossier PDF (19 pages) relu page par page après génération.
+- Non testé ici : Safari iOS et Firefox réels, et la publication sur GitHub Pages.
+
 # Vérifications de la version « terminal », 30 novembre 2026
 
 - Les sept pages ont été ouvertes dans Chromium à 320, 768 et 1440 pixels : aucune erreur console, aucune violation de la politique de sécurité (CSP) et aucun débordement horizontal.

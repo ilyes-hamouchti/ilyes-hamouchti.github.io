@@ -1,0 +1,124 @@
+/*
+ * Visuel 3D du projet ATLAS (page projet-atlas.html).
+ * La scène garde les couleurs de l'application ATLAS (fond abysse, bleu électrique,
+ * violet) quel que soit le thème du portfolio, comme une capture d'écran.
+ * Sans JavaScript ou sans WebGL, la fiche et le parcours restent lisibles.
+ */
+.atlas-3d {
+  --a-fond: #05070b;
+  --a-panneau: #10141b;
+  --a-panneau-2: #161b24;
+  --a-ligne: #232a37;
+  --a-texte: #eef1f5;
+  --a-discret: #9aa4b5;
+  --a-bleu: #3d7bff;
+  background: var(--a-fond);
+  color: var(--a-texte);
+  border-color: var(--a-ligne);
+}
+.atlas-3d figcaption { color: var(--a-discret); border-top: 1px solid var(--a-ligne); }
+
+.atlas-scene { display: grid; grid-template-columns: minmax(0, 1fr); }
+.atlas-fig {
+  position: relative;
+  height: clamp(380px, 62vh, 560px);
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 45%, #0d1530 0%, #070a12 55%, var(--a-fond) 100%);
+}
+.atlas-fig > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.atlas-etiquettes { position: absolute; inset: 0; pointer-events: none; }
+.atlas-etiquette {
+  position: absolute; left: 0; top: 0;
+  min-height: 32px; padding: .3rem .7rem;
+  border: 1px solid #ffffff24; border-radius: 999px;
+  background: #0a0e16d0; color: var(--a-texte);
+  font: 500 .78rem/1.2 var(--police);
+  white-space: nowrap; pointer-events: auto; cursor: pointer;
+  transition: opacity .25s, background .2s, border-color .2s;
+  will-change: transform;
+}
+.atlas-etiquette:hover { border-color: #ffffff66; }
+.atlas-etiquette[hidden] { display: none; }
+.atlas-etiquette[aria-pressed='true'] { background: var(--a-texte); color: #0a0d14; border-color: var(--a-texte); }
+.atlas-etiquette i { display: inline-block; width: 7px; height: 7px; margin-right: .45rem; border-radius: 50%; vertical-align: 1px; }
+.atlas-aide { position: absolute; left: 1rem; right: 1rem; bottom: .6rem; margin: 0; font: .72rem var(--police-repere); color: var(--a-discret); pointer-events: none; }
+.atlas-secours { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 2rem; text-align: center; color: var(--a-discret); }
+.atlas-secours[hidden] { display: none; }
+
+.atlas-fiche {
+  display: flex; flex-direction: column; gap: .7rem;
+  padding: 1.4rem 1.5rem;
+  background: var(--a-panneau);
+  border-top: 1px solid var(--a-ligne);
+}
+.atlas-role { align-self: flex-start; padding: .15rem .65rem; border: 1px solid var(--a-ligne); border-radius: 999px; background: var(--a-panneau-2); font: .72rem var(--police-repere); color: var(--a-bleu); }
+.atlas-nom { margin: 0; font: 600 1.6rem/1.15 var(--police-titre); letter-spacing: -.02em; color: var(--a-texte); }
+.atlas-fiche p { margin: 0; color: #c9d0dc; }
+.atlas-fiche ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .92rem; color: #c9d0dc; }
+.atlas-fiche li::marker { color: var(--a-bleu); }
+.atlas-commandes { display: flex; gap: .5rem; margin-top: auto; padding-top: .4rem; }
+.atlas-commandes button {
+  flex: 1; min-height: 44px;
+  border: 1px solid var(--a-ligne); border-radius: 6px;
+  background: var(--a-panneau-2); color: var(--a-texte); font: .85rem var(--police); cursor: pointer;
+}
+.atlas-commandes button:hover { border-color: #3a4458; }
+
+.atlas-parcours {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .4rem;
+  margin: 0; padding: 1rem 1.2rem; list-style: none;
+  border-top: 1px solid var(--a-ligne);
+}
+.atlas-parcours li { display: flex; align-items: center; gap: .4rem; margin: 0; }
+.atlas-parcours li + li::before { content: '→'; color: var(--a-discret); }
+.atlas-parcours button {
+  min-height: 44px; padding: .35rem .75rem;
+  border: 1px solid var(--a-ligne); border-radius: 6px;
+  background: var(--a-panneau); color: var(--a-texte);
+  font: .85rem/1.25 var(--police); text-align: left; cursor: pointer;
+}
+.atlas-parcours button small { display: block; font: .66rem var(--police-repere); color: var(--a-discret); }
+.atlas-parcours button[aria-pressed='true'] { border-color: var(--a-bleu); background: #101a33; }
+.atlas-3d :focus-visible { outline: 2px solid var(--a-bleu); outline-offset: 2px; }
+
+@media (min-width: 900px) {
+  .atlas-scene { grid-template-columns: minmax(0, 1fr) 320px; }
+  .atlas-fig { height: clamp(460px, 68vh, 640px); }
+  .atlas-fiche { border-top: 0; border-left: 1px solid var(--a-ligne); }
+}
+
+/* Code commenté de la section « Conception ». */
+.code-extrait { margin: 0 0 2.2rem; border: 1px solid var(--bordure); border-radius: 4px; overflow: hidden; background: var(--surface); }
+.code-extrait figcaption { padding: .7rem 1rem; font-size: .85rem; color: var(--texte-secondaire); border-bottom: 1px solid var(--bordure); }
+.code-extrait figcaption strong { color: var(--texte); }
+.code-extrait pre {
+  margin: 0; padding: 1rem 1.1rem; overflow-x: auto;
+  background: #0b120d; color: #d8e3d3;
+  font: .8rem/1.6 var(--police-repere); tab-size: 4;
+}
+.code-extrait .c { color: #7f9a7a; }
+.code-extrait .k { color: #b8f53d; }
+.code-extrait .s { color: #f5c77a; }
+.conception { margin-block: 1rem 3rem; }
+.conception > h2, .competences-bts > h2 { font-size: 1.8rem; letter-spacing: -.03em; margin-bottom: .6rem; }
+.conception > p, .competences-bts > p { color: var(--texte-secondaire); max-width: 48rem; }
+.conception-grille { display: grid; gap: 0 2rem; margin-top: 1.6rem; }
+@media (min-width: 1100px) { .conception-grille { grid-template-columns: 1fr 1fr; } }
+
+.competences-bts { margin-block: 1rem 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bordure); }
+.tableau-defilant { overflow-x: auto; }
+.competences-bts table { width: 100%; border-collapse: collapse; margin-top: 1.2rem; font-size: .92rem; }
+.competences-bts th, .competences-bts td { padding: .75rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bordure); }
+.competences-bts th { font: .72rem var(--police-repere); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.competences-bts td:first-child { min-width: 13rem; color: var(--texte); }
+.competences-bts td { color: var(--texte-secondaire); }
+.competences-bts .bloc { display: block; font: .68rem var(--police-repere); color: var(--accent); }
+
+.chiffres-projet { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 0 0 2.5rem; padding: 0; list-style: none; background: var(--bordure); border: 1px solid var(--bordure); border-radius: 4px; overflow: hidden; }
+.chiffres-projet li { margin: 0; padding: 1rem 1.1rem; background: var(--fond); }
+.chiffres-projet strong { display: block; font: 600 1.7rem/1.1 var(--police-titre); color: var(--texte); }
+.chiffres-projet span { font-size: .82rem; color: var(--texte-secondaire); }
+
+@media print {
+  .atlas-fig, .atlas-commandes, .atlas-parcours { display: none; }
+}

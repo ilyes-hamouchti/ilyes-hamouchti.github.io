@@ -5,7 +5,7 @@
   "description": "Portfolio personnel avec composants React et contenu HTML directement modifiable",
   "scripts": {
     "vendor": "node scripts/build-react.cjs",
-    "check": "node --check js/navigation.js && node --check js/animations.js && node --check js/theme.js"
+    "check": "node --check js/navigation.js && node --check js/animations.js && node --check js/theme.js && node --check js/atlas3d.js"
   },
   "dependencies": {
     "react": "19.3.0",

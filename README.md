@@ -20,11 +20,14 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 | `veille-nodejs.html` | Veille n°2 : Node.js (back-end), couleur verte |
 | `projet-simmu-impot.html` | Fiche détaillée de Simmu-Impôt |
 | `projet-eyes-contact.html` | Fiche détaillée d’EYE’s.Contact |
+| `projet-veille-recrutement.html` | Fiche détaillée de la veille et des candidatures automatisées |
+| `projet-atlas.html` | Fiche détaillée d’ATLAS avec sa vue 3D interactive, des extraits de code et les compétences BTS SIO |
 | `mentions-legales.html` | Informations de publication, données et sécurité |
 | `css/style.css` | Couleurs du mode nuit, mise en page et version mobile |
 | `css/animations.css` | Apparitions, survols et réduction des mouvements |
 | `css/theme.css` | Palette jour, bouton soleil/lune et fondu entre les thèmes |
 | `css/terminal.css` | Thème terminal : terminal, glitch, CV, GitHub, jauges, veilles, citation |
+| `css/atlas3d.css` | Vue 3D d’ATLAS, extraits de code et tableau des compétences de la fiche ATLAS |
 | `js/securite.js` | Protections : anti-clickjacking, liens externes sécurisés |
 | `js/navigation.js` | Composants React Navigation et BoutonAnimations, menu mobile et section active |
 | `js/animations.js` | Hook React useMouvements : apparitions, activation et pause |
@@ -34,9 +37,11 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 | `js/cv.js` | Affichage du CV dans une fenêtre et téléchargement avec progression |
 | `js/github.js` | Dépôts publics chargés depuis l’API GitHub |
 | `js/citation.js` | Citation tech du jour |
-| `js/vendor/` | Bibliothèque React préparée et licences MIT ; ne pas modifier son code minifié |
+| `js/atlas3d.js` | Scène 3D d’ATLAS (three.js) : modules en orbite, ordres simulés, fiche du module choisi ; se met en pause avec le bouton « Animations » |
+| `js/vendor/` | Bibliothèques React et three.js r128 (avec ses commandes d’orbite) et leurs licences MIT ; ne pas modifier leur code minifié |
 | `scripts/` et `package.json` | Outils facultatifs pour reconstruire la bibliothèque React locale |
 | `assets/images/` | Photo de profil, captures des projets et favicon SVG |
+| `assets/docs/` | Dossiers de projet en PDF (veille et candidatures, ATLAS) |
 | `assets/documents/` | CV en PDF (`cv-ilyes-hamouchti.pdf`) et son aperçu (`cv-apercu.jpg`) |
 | `.well-known/security.txt` | Contact pour signaler un problème de sécurité |
 
@@ -128,9 +133,9 @@ L’accueil affiche une pluie de caractères dessinée dans un `<canvas>` derri�
 
 Les titres de l’accueil arrivent successivement. Un `IntersectionObserver` ajoute la classe `revele` quand une section entre dans l’écran. Cette classe lance une courte apparition, puis disparaît à la fin du mouvement. Chaque bloc n’est animé qu’une fois par chargement. Le texte reste accessible sans JavaScript ; aucune section n’attend un script pour devenir lisible.
 
-Le bouton « Animations Ⅱ » met les mouvements en pause, puis « Reprendre ▷ » les relance. Lorsque l’appareil demande de réduire les mouvements, le site commence sans animation. Le bouton « Animer ▷ » permet alors de les activer volontairement pour la page courante. Ce choix ne modifie aucun réglage de l’appareil et n’est pas enregistré. Les mouvements continus sont aussi suspendus quand l’onglet passe en arrière-plan.
+Le bouton « Animations Ⅱ » met les mouvements en pause, puis « Reprendre ▷ » les relance. Il n’apparaît que sur les pages qui ont une animation continue à arrêter : l’accueil (pluie de code, glitch) et la fiche ATLAS (scène 3D). Une page qui ajoute une animation continue doit porter l’attribut `data-animation-continue` (ou la classe `animation-continue`) pour que le bouton s’affiche. Lorsque l’appareil demande de réduire les mouvements, le site commence sans animation. Le bouton « Animer ▷ » permet alors de les activer volontairement pour la page courante. Ce choix ne modifie aucun réglage de l’appareil et n’est pas enregistré. Les mouvements continus sont aussi suspendus quand l’onglet passe en arrière-plan.
 
-Les boutons se soulèvent légèrement au survol, les captures des projets s’agrandissent doucement et les liens du menu se soulignent progressivement. Le mode réduit et la pause suppriment ces transitions. Le hook React `useMouvements` conserve l’état des commandes ; le CSS réalise les animations. Aucune bibliothèque d’animation, boucle JavaScript de rendu ou compilation du code du portfolio n’est nécessaire.
+Les boutons se soulèvent légèrement au survol, les captures des projets s’agrandissent doucement et les liens du menu se soulignent progressivement. Le mode réduit et la pause suppriment ces transitions. Le hook React `useMouvements` conserve l’état des commandes ; le CSS réalise les animations. Seule la fiche ATLAS utilise une boucle de rendu (three.js) : elle ne calcule rien quand la scène est hors de l’écran, et elle suit la pause, l’onglet masqué et la préférence « réduire les animations ».
 
 ## Bibliothèque React locale
 
