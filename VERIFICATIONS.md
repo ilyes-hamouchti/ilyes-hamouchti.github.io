@@ -7,6 +7,11 @@
 - three.js r128 et ses commandes d’orbite sont servis depuis `js/vendor/` (aucun CDN), avec la licence MIT. Le script de la scène n’utilise pas `innerHTML`.
 - Captures de l’application ATLAS : données de démonstration fictives produites par l’intégration continue d’ATLAS ; les écrans qui montrent des réglages internes ou des journaux (risque, paramètres, serveur, intelligence) ne sont pas publiés. Métadonnées des images supprimées.
 - Dossier PDF (19 pages) relu page par page après génération.
+- Revue sécurité et données personnelles avant publication :
+  - aucun secret, aucune adresse privée ni aucun chemin local dans les pages, les scripts, les images et le PDF ; images ré-encodées sans métadonnées ; métadonnées du PDF limitées au titre et à l’auteur ;
+  - three.js r128 : non concerné par CVE-2020-28496 (corrigée en 0.125) ; CVE-2022-0177 a été retirée et visait l’éditeur three.js, non utilisé ici. La scène ne lit aucune donnée venant de l’extérieur ;
+  - contenus ATLAS filtrés : données fictives, pas de réglages internes, de journaux, d’adresse de serveur ni de solde réel ; le dépôt ATLAS reste privé ;
+  - mentions légales complétées : bibliothèques locales (React, three.js), adresse IP reçue par l’hébergeur GitHub Pages, captures ATLAS fictives.
 - Non testé ici : Safari iOS et Firefox réels, et la publication sur GitHub Pages.
 
 # Vérifications de la version « terminal », 30 novembre 2026
