@@ -2,7 +2,10 @@
 
 - Le dépôt `portfolio` devient `ilyes-hamouchti.github.io` : le site passe de `https://ilyes-hamouchti.github.io/portfolio/` à `https://ilyes-hamouchti.github.io/`.
 - Adresses canoniques, Open Graph, données structurées, `sitemap.xml`, `robots.txt`, `security.txt`, liens vers le dépôt et image de partage de l’accueil mis à jour.
-- Les anciennes adresses `/portfolio/…` sont renvoyées vers la même page à la racine par `404.html` et `js/redirection.js` (testé localement : page, ancre et paramètres conservés).
+- Les anciennes adresses `/portfolio/…` sont renvoyées vers la même page à la racine par `404.html` et `js/redirection.js` (testé localement, puis en ligne : `/portfolio/projet-atlas.html` mène bien à `/projet-atlas.html`).
+- En ligne : `https://ilyes-hamouchti.github.io/` sert l’accueil avec la carte ATLAS ; `sitemap.xml` (8 adresses, `application/xml`) et `robots.txt` répondent à la racine.
+- Google Search Console : propriété `https://ilyes-hamouchti.github.io/` validée par fichier (`google79aca5839c868286.html`, à ne pas supprimer), plan du site envoyé, indexation demandée pour l’accueil et la page ATLAS.
+- Bing Webmaster Tools : site validé par la balise `msvalidate.01` de l’accueil (à ne pas supprimer, elle est générée par le script SEO), plan du site envoyé.
 
 # Vérifications du référencement, 4 décembre 2026
 
