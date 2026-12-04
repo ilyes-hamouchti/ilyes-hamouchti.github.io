@@ -1,0 +1,5 @@
+# Portfolio d'Ilyes Hamouchti : tout le site public peut être indexé.
+User-agent: *
+Allow: /
+
+Sitemap: https://ilyes-hamouchti.github.io/portfolio/sitemap.xml

@@ -119,6 +119,14 @@ Le site est statique (ni serveur applicatif, ni base de données, ni formulaire)
 
 GitHub Pages ne permet pas d’ajouter des en-têtes HTTP : la CSP est donc placée dans une balise `<meta>` de chaque page. **Lors de l’ajout d’une page, copier tout le `<head>` d’une page existante, et l’ajouter si besoin à la liste des fichiers copiés dans `.github/workflows/pages.yml`** (les pages `projet-*.html` et `veille*.html` sont déjà prises en compte). Dans Settings → Pages, la source est « GitHub Actions » et HTTPS est imposé.
 
+## Référencement (SEO)
+
+Chaque page porte, entre les commentaires `<!-- SEO:debut -->` et `<!-- SEO:fin -->` de son `<head>` : l’adresse canonique, la consigne aux robots, les aperçus de partage (Open Graph et Twitter, image 1200 × 630 dans `assets/images/og-*.jpg`), les icônes et des données structurées schema.org (personne, site, projets, fil d’Ariane) lues par Google. Le titre et la description restent dans les balises `<title>` et `<meta name="description">` de chaque page.
+
+- `sitemap.xml` liste les pages à indexer ; `robots.txt` l’annonce ; `404.html` remplace la page d’erreur de GitHub (non indexée) ; `site.webmanifest` décrit les icônes.
+- Pour une nouvelle page : copier son bloc SEO d’une page voisine, changer l’adresse, le titre, la description et l’image, puis l’ajouter à `sitemap.xml`.
+- Le site est publié sous `/portfolio/` : les moteurs ne lisent `robots.txt` qu’à la racine du domaine. Le plan du site doit donc être déclaré dans **Google Search Console** (propriété « préfixe d’URL » `https://ilyes-hamouchti.github.io/portfolio/`, validation par fichier HTML à déposer à la racine du dépôt : il est publié automatiquement) et dans **Bing Webmaster Tools**.
+
 ## Comment fonctionne le menu
 
 Le HTML contient tous les liens dès le chargement. Le composant React `Navigation` les reprend, affiche le bouton du menu sur les petits écrans et permet d’afficher ou de masquer les liens.

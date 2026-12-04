@@ -1,3 +1,10 @@
+# Vérifications du référencement, 4 décembre 2026
+
+- Neuf pages : titre unique, description unique, adresse canonique, Open Graph et Twitter avec image 1200 × 630 ; mentions légales et page 404 non indexées.
+- Données structurées JSON-LD analysées sans erreur sur les neuf pages (WebSite, ProfilePage, Person, WebPage, CollectionPage, Article, CreativeWork, SoftwareSourceCode, BreadcrumbList). Elles n’entraînent aucune violation de la politique de sécurité (CSP), le navigateur ne les exécutant pas.
+- `sitemap.xml` (8 adresses) valide ; manifeste et icônes servis (HTTP 200) ; page 404 testée sous `/portfolio/`.
+- Contrôle Chromium de toutes les pages à 320, 768 et 1440 pixels : aucune erreur, aucun débordement.
+
 # Vérifications du projet ATLAS, 4 décembre 2026
 
 - Les neuf pages ont été ouvertes dans Chromium à 320, 768 et 1440 pixels (27 contrôles) : aucune erreur console, aucune violation de la politique de sécurité (CSP, Trusted Types) et aucun débordement horizontal. Tous les liens locaux pointent vers un fichier existant.
