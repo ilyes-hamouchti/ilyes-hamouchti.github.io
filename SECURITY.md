@@ -11,7 +11,7 @@ Merci de décrire la page concernée, les étapes pour reproduire le problème e
 
 ## Périmètre
 
-Le site https://ilyes-hamouchti.github.io/portfolio/ et le code de ce dépôt. Le site est statique : pas de serveur applicatif, pas de base de données, pas de formulaire, pas de cookie.
+Le site https://ilyes-hamouchti.github.io/ et le code de ce dépôt. Le site est statique : pas de serveur applicatif, pas de base de données, pas de formulaire, pas de cookie.
 
 ## Mesures en place
 

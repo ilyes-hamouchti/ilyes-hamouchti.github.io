@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/</loc>
+    <loc>https://ilyes-hamouchti.github.io/</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-accueil.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-accueil.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/projet-atlas.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/projet-atlas.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-atlas.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-atlas.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/projet-veille-recrutement.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/projet-veille-recrutement.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-veille-recrutement.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-veille-recrutement.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/projet-simmu-impot.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/projet-simmu-impot.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-simmu-impot.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-simmu-impot.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/projet-eyes-contact.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/projet-eyes-contact.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-eyes-contact.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-eyes-contact.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/veille.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/veille.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-accueil.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-accueil.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/veille-react.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/veille-react.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-accueil.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-accueil.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://ilyes-hamouchti.github.io/portfolio/veille-nodejs.html</loc>
+    <loc>https://ilyes-hamouchti.github.io/veille-nodejs.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://ilyes-hamouchti.github.io/portfolio/assets/images/og-accueil.jpg</image:loc>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-accueil.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

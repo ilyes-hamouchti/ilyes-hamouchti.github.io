@@ -125,7 +125,8 @@ Chaque page porte, entre les commentaires `<!-- SEO:debut -->` et `<!-- SEO:fin 
 
 - `sitemap.xml` liste les pages à indexer ; `robots.txt` l’annonce ; `404.html` remplace la page d’erreur de GitHub (non indexée) ; `site.webmanifest` décrit les icônes.
 - Pour une nouvelle page : copier son bloc SEO d’une page voisine, changer l’adresse, le titre, la description et l’image, puis l’ajouter à `sitemap.xml`.
-- Le site est publié sous `/portfolio/` : les moteurs ne lisent `robots.txt` qu’à la racine du domaine. Le plan du site doit donc être déclaré dans **Google Search Console** (propriété « préfixe d’URL » `https://ilyes-hamouchti.github.io/portfolio/`, validation par fichier HTML à déposer à la racine du dépôt : il est publié automatiquement) et dans **Bing Webmaster Tools**.
+- Le site est publié à la racine du domaine, `https://ilyes-hamouchti.github.io/` (dépôt `ilyes-hamouchti.github.io`) : `robots.txt` et `sitemap.xml` y sont lus directement par les moteurs. Le plan du site est aussi déclaré dans **Google Search Console** et **Bing Webmaster Tools**.
+- Les anciennes adresses `…/portfolio/…` (avant le 4 décembre 2026) arrivent sur `404.html`, dont le script `js/redirection.js` renvoie vers la même page à la racine.
 
 ## Comment fonctionne le menu
 
@@ -165,7 +166,7 @@ Les chemins CSS et JavaScript portent un suffixe de version `?v=terminal-…` (p
 
 ## Préparer GitHub Pages
 
-Après finalisation des informations, copier le contenu de ce dossier à la racine du dépôt `portfolio` en conservant l’arborescence. Le fichier `.nojekyll` indique que les fichiers doivent être servis directement. Aucune compilation ni commande npm n’est nécessaire.
+Après finalisation des informations, copier le contenu de ce dossier à la racine du dépôt `ilyes-hamouchti.github.io` en conservant l’arborescence. Le fichier `.nojekyll` indique que les fichiers doivent être servis directement. Aucune compilation ni commande npm n’est nécessaire.
 
 Avant de remplacer le site en ligne, conserver une copie du dépôt actuel. Après publication, ouvrir le site depuis un téléphone, essayer les liens des projets, l’adresse e-mail, le profil LinkedIn et le téléchargement du CV. Les comportements du logiciel de messagerie et du lecteur PDF dépendent de l’appareil.
 

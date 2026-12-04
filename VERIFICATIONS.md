@@ -1,3 +1,9 @@
+# Passage à la racine du domaine, 4 décembre 2026
+
+- Le dépôt `portfolio` devient `ilyes-hamouchti.github.io` : le site passe de `https://ilyes-hamouchti.github.io/portfolio/` à `https://ilyes-hamouchti.github.io/`.
+- Adresses canoniques, Open Graph, données structurées, `sitemap.xml`, `robots.txt`, `security.txt`, liens vers le dépôt et image de partage de l’accueil mis à jour.
+- Les anciennes adresses `/portfolio/…` sont renvoyées vers la même page à la racine par `404.html` et `js/redirection.js` (testé localement : page, ancre et paramètres conservés).
+
 # Vérifications du référencement, 4 décembre 2026
 
 - Neuf pages : titre unique, description unique, adresse canonique, Open Graph et Twitter avec image 1200 × 630 ; mentions légales et page 404 non indexées.
