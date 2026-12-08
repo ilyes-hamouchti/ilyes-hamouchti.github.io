@@ -1,0 +1,19 @@
+FLUX POWER AUTOMATE « ALERTE BADGES » (version de référence documentée)
+Déclencheur : Périodicité, 1 jour, du lundi au vendredi à 08:30, fuseau (UTC+01:00) Paris
+
+Retards – SharePoint Obtenir les éléments – Requête de filtre :
+concat('remisle eq null and field_0 le ''', formatDateTime(addDays(utcNow(),-7),'yyyy-MM-dd'), '''')
+
+Condition – length(body('Retards')?['value'])  est supérieur à  0
+
+Si oui :
+ Lignes – Sélectionner (De : body/value de Retards), mode tableau :
+   Nom             item()?['Title']
+   Prénom          item()?['field_2']
+   Demandé le      formatDateTime(item()?['field_0'],'dd/MM/yyyy')
+   Jours d'attente div(sub(ticks(utcNow()),ticks(item()?['field_0'])),864000000000)
+   Emplacement     first(split(last(split(string(coalesce(item()?['EmplacementBadge'],'')),'"Value":"')),'"'))
+ Tableau – Créer un tableau HTML (De : Sorties de Lignes, colonnes automatiques)
+ Message Teams – Publier un message dans une conversation ou un canal
+   Publier en tant que : Flow bot ; Publier dans : Canal ; Équipe et canal : canal Général
+   Message : concat('<b>', length(body('Retards')?['value']), ' badge(s) en attente depuis plus de 7 jours</b><br>', body('Tableau'))

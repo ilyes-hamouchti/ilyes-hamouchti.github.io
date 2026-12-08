@@ -64,4 +64,12 @@
       <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-accueil.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://ilyes-hamouchti.github.io/projet-suivi-badges.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ilyes-hamouchti.github.io/assets/images/og-suivi-badges.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>

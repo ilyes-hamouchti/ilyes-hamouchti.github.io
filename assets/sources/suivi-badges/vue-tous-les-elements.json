@@ -1,0 +1,391 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/row-formatting.schema.json",
+  "hideSelection": true,
+  "hideColumnHeader": true,
+  "commandBarProps": {
+    "commands": [
+      {
+        "key": "new",
+        "text": "Nouvelle demande",
+        "iconName": "AddFriend",
+        "primary": true
+      },
+      {
+        "key": "editInGridView",
+        "text": "Saisie rapide (grille)"
+      }
+    ]
+  },
+  "rowFormatter": {
+    "elmType": "div",
+    "style": {
+      "display": "flex",
+      "align-items": "center",
+      "width": "100%",
+      "min-height": "72px",
+      "padding": "8px 16px 8px 0",
+      "box-sizing": "border-box",
+      "border-bottom": "1px solid #e3e6eb",
+      "background-color": "=if(!(Number([$remisle])==0),'#ffffff',if([$EmplacementBadge]=='Avec moi','#eef4ff',if([$EmplacementBadge]=='Accueil','#fff8e1',if(floor((Number(@now)-Number([$field_0]))/86400000)>7,'#fff8f8','#ffffff'))))"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "style": {
+          "width": "5px",
+          "align-self": "stretch",
+          "margin-right": "14px",
+          "border-radius": "0 3px 3px 0",
+          "background-color": "=if(!(Number([$remisle])==0),'#107c10',if(floor((Number(@now)-Number([$field_0]))/86400000)>7,'#c4314b','#e8a33d'))"
+        }
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "width": "42px",
+          "height": "42px",
+          "min-width": "42px",
+          "border-radius": "50%",
+          "display": "flex",
+          "align-items": "center",
+          "justify-content": "center",
+          "color": "#ffffff",
+          "font-weight": "600",
+          "font-size": "14px",
+          "margin-right": "14px",
+          "background-color": "=if(indexOf([$field_3],'Titulaire')>-1,'#0f6cbd',if([$field_3]=='CDD/Alternant','#7a3fb8',if([$field_3]=='Stagiaire','#0b7a75',if(indexOf([$field_3],'Prestataire')>-1,'#b6480b',if([$field_3]=='Remplacement badge','#5c6b7a','#a4262c')))))"
+        },
+        "txtContent": "=substring([$field_2],0,1) + substring([$Title],0,1)"
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "flex": "1",
+          "min-width": "220px",
+          "display": "flex",
+          "flex-direction": "column",
+          "overflow": "hidden"
+        },
+        "children": [
+          {
+            "elmType": "span",
+            "style": {
+              "font-size": "15px",
+              "font-weight": "600",
+              "color": "#1b1f24",
+              "cursor": "pointer"
+            },
+            "customRowAction": {
+              "action": "defaultClick"
+            },
+            "txtContent": "=[$Title] + ' ' + [$field_2]"
+          },
+          {
+            "elmType": "span",
+            "style": {
+              "font-size": "12px",
+              "color": "=if([$field_3]=='','#a4262c','#5f6670')",
+              "margin-top": "2px",
+              "white-space": "nowrap",
+              "overflow": "hidden",
+              "text-overflow": "ellipsis"
+            },
+            "txtContent": "=if([$field_3]=='','⚠ Statut à compléter',[$field_3]) + '  ·  créé le ' + toLocaleDateString([$field_0]) + if([$field_8]=='','','  ·  💬 ' + [$field_8])"
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "width": "220px",
+          "display": "flex",
+          "justify-content": "flex-start"
+        },
+        "children": [
+          {
+            "elmType": "span",
+            "style": {
+              "display": "inline-flex",
+              "align-items": "center",
+              "padding": "4px 12px",
+              "border-radius": "14px",
+              "font-size": "12px",
+              "font-weight": "600",
+              "white-space": "nowrap",
+              "background-color": "=if(!(Number([$remisle])==0),'#dff6dd',if(floor((Number(@now)-Number([$field_0]))/86400000)>7,'#fde7e9','#fff4ce'))",
+              "color": "=if(!(Number([$remisle])==0),'#107c10',if(floor((Number(@now)-Number([$field_0]))/86400000)>7,'#a4262c','#8a5300'))"
+            },
+            "txtContent": "=if(!(Number([$remisle])==0),'✓ Remis le ' + toLocaleDateString([$remisle]),if(floor((Number(@now)-Number([$field_0]))/86400000)>7,'⚠ En retard · ' + floor((Number(@now)-Number([$field_0]))/86400000) + ' j','⏳ À remettre · ' + floor((Number(@now)-Number([$field_0]))/86400000) + ' j'))"
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "width": "220px",
+          "display": "=if(Number([$remisle])==0,'flex','none')",
+          "align-items": "center"
+        },
+        "children": [
+          {
+            "elmType": "button",
+            "customRowAction": {
+              "action": "setValue",
+              "actionInput": {
+                "EmplacementBadge": "Avec moi"
+              }
+            },
+            "attributes": {
+              "title": "Badge avec moi"
+            },
+            "style": {
+              "display": "inline-flex",
+              "align-items": "center",
+              "padding": "4px 10px",
+              "border-radius": "14px",
+              "cursor": "pointer",
+              "font-size": "12px",
+              "white-space": "nowrap",
+              "margin-right": "4px",
+              "font-weight": "=if([$EmplacementBadge]=='Avec moi','700','500')",
+              "border": "=if([$EmplacementBadge]=='Avec moi','1px solid #0f6cbd','1px dashed #c8ccd2')",
+              "background-color": "=if([$EmplacementBadge]=='Avec moi','#deecf9','#ffffff')",
+              "color": "=if([$EmplacementBadge]=='Avec moi','#0f6cbd','#5f6670')"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "attributes": {
+                  "iconName": "=if([$EmplacementBadge]=='Avec moi','CheckMark','Contact')"
+                },
+                "style": {
+                  "margin-right": "5px",
+                  "font-size": "12px"
+                }
+              },
+              {
+                "elmType": "span",
+                "txtContent": "Avec moi"
+              }
+            ]
+          },
+          {
+            "elmType": "button",
+            "customRowAction": {
+              "action": "setValue",
+              "actionInput": {
+                "EmplacementBadge": "Accueil"
+              }
+            },
+            "attributes": {
+              "title": "Badge à l’accueil"
+            },
+            "style": {
+              "display": "inline-flex",
+              "align-items": "center",
+              "padding": "4px 10px",
+              "border-radius": "14px",
+              "cursor": "pointer",
+              "font-size": "12px",
+              "white-space": "nowrap",
+              "margin-right": "4px",
+              "font-weight": "=if([$EmplacementBadge]=='Accueil','700','500')",
+              "border": "=if([$EmplacementBadge]=='Accueil','1px solid #8a5300','1px dashed #c8ccd2')",
+              "background-color": "=if([$EmplacementBadge]=='Accueil','#fff4ce','#ffffff')",
+              "color": "=if([$EmplacementBadge]=='Accueil','#8a5300','#5f6670')"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "attributes": {
+                  "iconName": "=if([$EmplacementBadge]=='Accueil','CheckMark','POI')"
+                },
+                "style": {
+                  "margin-right": "5px",
+                  "font-size": "12px"
+                }
+              },
+              {
+                "elmType": "span",
+                "txtContent": "À l’accueil"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "width": "220px",
+          "display": "=if(Number([$remisle])==0,'none','flex')"
+        }
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "width": "230px",
+          "display": "flex",
+          "gap": "6px",
+          "align-items": "center"
+        },
+        "children": [
+          {
+            "elmType": "span",
+            "style": {
+              "display": "=if([$field_5]=='','none','inline-flex')",
+              "align-items": "center",
+              "padding": "4px 12px",
+              "border-radius": "14px",
+              "font-size": "12px",
+              "font-weight": "600",
+              "white-space": "nowrap",
+              "background-color": "=if([$field_5]=='Sac de bienvenue','#deecf9',if([$field_5]=='Badge + Mug','#efe3fb','#eef1f5'))",
+              "color": "=if([$field_5]=='Sac de bienvenue','#0f6cbd',if([$field_5]=='Badge + Mug','#6b2fa6','#3b4754'))"
+            },
+            "txtContent": "=[$field_5]"
+          },
+          {
+            "elmType": "span",
+            "style": {
+              "display": "=if([$field_6]=='OUI','inline-flex','none')",
+              "align-items": "center",
+              "padding": "4px 12px",
+              "border-radius": "14px",
+              "font-size": "12px",
+              "font-weight": "600",
+              "white-space": "nowrap",
+              "background-color": "=if(Number([$field_7])==0,'#fff4ce','#dff6dd')",
+              "color": "=if(Number([$field_7])==0,'#8a5300','#107c10')"
+            },
+            "txtContent": "=if(Number([$field_7])==0,'HotBox à remettre','✓ HotBox')"
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "display": "flex",
+          "justify-content": "flex-end",
+          "align-items": "center",
+          "min-width": "330px"
+        },
+        "children": [
+          {
+            "elmType": "button",
+            "customRowAction": {
+              "action": "setValue",
+              "actionInput": {
+                "remisle": "=@now"
+              }
+            },
+            "attributes": {
+              "title": "Enregistre la date du jour dans « remis le »"
+            },
+            "style": {
+              "display": "=if(Number([$remisle])==0,'inline-flex','none')",
+              "align-items": "center",
+              "gap": "6px",
+              "padding": "6px 12px",
+              "border": "1px solid #107c10",
+              "border-radius": "6px",
+              "background-color": "#ffffff",
+              "color": "#107c10",
+              "font-size": "12px",
+              "font-weight": "600",
+              "cursor": "pointer",
+              "white-space": "nowrap",
+              "margin-left": "8px"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "attributes": {
+                  "iconName": "CheckMark"
+                }
+              },
+              {
+                "elmType": "span",
+                "txtContent": "Remis aujourd'hui"
+              }
+            ]
+          },
+          {
+            "elmType": "button",
+            "customRowAction": {
+              "action": "setValue",
+              "actionInput": {
+                "field_7": "=@now"
+              }
+            },
+            "attributes": {
+              "title": "Enregistre la date du jour dans « HotBox remise le »"
+            },
+            "style": {
+              "display": "=if([$field_6]=='OUI' && Number([$field_7])==0,'inline-flex','none')",
+              "align-items": "center",
+              "gap": "6px",
+              "padding": "6px 12px",
+              "border": "1px solid #7a3fb8",
+              "border-radius": "6px",
+              "background-color": "#ffffff",
+              "color": "#7a3fb8",
+              "font-size": "12px",
+              "font-weight": "600",
+              "cursor": "pointer",
+              "white-space": "nowrap",
+              "margin-left": "8px"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "attributes": {
+                  "iconName": "GiftboxOpen"
+                }
+              },
+              {
+                "elmType": "span",
+                "txtContent": "HotBox remise"
+              }
+            ]
+          },
+          {
+            "elmType": "button",
+            "customRowAction": {
+              "action": "editProps"
+            },
+            "attributes": {
+              "title": "Ouvrir la fiche pour modifier"
+            },
+            "style": {
+              "display": "inline-flex",
+              "align-items": "center",
+              "gap": "6px",
+              "padding": "6px 12px",
+              "border": "1px solid #0f6cbd",
+              "border-radius": "6px",
+              "background-color": "#ffffff",
+              "color": "#0f6cbd",
+              "font-size": "12px",
+              "font-weight": "600",
+              "cursor": "pointer",
+              "white-space": "nowrap",
+              "margin-left": "8px"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "attributes": {
+                  "iconName": "Edit"
+                }
+              },
+              {
+                "elmType": "span",
+                "txtContent": "Modifier"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

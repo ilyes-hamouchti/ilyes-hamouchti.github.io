@@ -22,6 +22,7 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 | `projet-eyes-contact.html` | Fiche détaillée d’EYE’s.Contact |
 | `projet-veille-recrutement.html` | Fiche détaillée de la veille et des candidatures automatisées |
 | `projet-atlas.html` | Fiche détaillée d’ATLAS avec sa vue 3D interactive, des extraits de code et les compétences BTS SIO |
+| `projet-suivi-badges.html` | Fiche détaillée du suivi des badges d’accueil (SharePoint, Teams, Power Automate) ; sources dans `assets/sources/suivi-badges/`, dossier PDF dans `assets/docs/` |
 | `mentions-legales.html` | Informations de publication, données et sécurité |
 | `css/style.css` | Couleurs du mode nuit, mise en page et version mobile |
 | `css/animations.css` | Apparitions, survols et réduction des mouvements |

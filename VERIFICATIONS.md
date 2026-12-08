@@ -1,3 +1,10 @@
+# Vérifications du projet Suivi des badges d’accueil, 8 décembre 2026
+
+- Nouvelle fiche `projet-suivi-badges.html`, carte 05 sur l’accueil, entrée dans `sitemap.xml` (9 adresses) ; le bouton « Projet suivant » de la fiche ATLAS mène à cette fiche, qui mène à Simmu-Impôt.
+- Page ouverte dans Chromium à 375 et 1440 pixels : aucune erreur console, aucun débordement horizontal.
+- Données personnelles et de l’entreprise : photos d’écran recadrées et floutées (noms, prénoms, initiales, commentaires, adresses, logos, avatars, identifiants d’environnement) ; illustrations reconstituées avec des noms fictifs ; aucun nom d’entreprise, de site ou de collaborateur dans la page, les sources et le PDF (recherche texte vérifiée). Images ré-encodées sans métadonnées ; métadonnées du PDF limitées au titre et à l’auteur.
+- Dossier PDF (25 pages) relu page par page après génération.
+
 # Passage à la racine du domaine, 4 décembre 2026
 
 - Le dépôt `portfolio` devient `ilyes-hamouchti.github.io` : le site passe de `https://ilyes-hamouchti.github.io/portfolio/` à `https://ilyes-hamouchti.github.io/`.

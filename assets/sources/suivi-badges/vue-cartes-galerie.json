@@ -1,0 +1,1506 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+ "height": 560,
+ "width": 360,
+ "hideSelection": true,
+ "fillHorizontally": true,
+ "formatter": {
+  "elmType": "div",
+  "style": {
+   "box-sizing": "border-box",
+   "width": "100%",
+   "height": "100%",
+   "padding": "8px"
+  },
+  "children": [
+   {
+    "elmType": "div",
+    "style": {
+     "box-sizing": "border-box",
+     "display": "flex",
+     "flex-direction": "column",
+     "width": "100%",
+     "height": "100%",
+     "background-color": "=if([$CouleurBadge] == 'Bleu turquoise', '#e8f6fb', if([$CouleurBadge] == 'Vert', '#e6f4ec', if([$CouleurBadge] == 'Bleu institutionnel', '#e8eef8', if([$CouleurBadge] == 'Jaune', '#fff8e1', if([$CouleurBadge] == 'Rouge', '#fdeceb', '#f1f5f9')))))",
+     "border": "1px solid rgba(0,0,0,0.08)",
+     "border-radius": "14px",
+     "box-shadow": "0 2px 8px rgba(15,23,42,0.10)",
+     "overflow": "hidden",
+     "opacity": "=if(Number([$remisle]) > 0, '0.85', '1')"
+    },
+    "children": [
+     {
+      "elmType": "div",
+      "style": {
+       "background-color": "=if([$CouleurBadge] == 'Bleu turquoise', '#1aa3c8', if([$CouleurBadge] == 'Vert', '#009639', if([$CouleurBadge] == 'Bleu institutionnel', '#003da5', if([$CouleurBadge] == 'Jaune', '#ffc72c', if([$CouleurBadge] == 'Rouge', '#da291c', '#64748b')))))",
+       "padding": "10px 16px 14px",
+       "border-radius": "13px 13px 0 0"
+      },
+      "children": [
+       {
+        "elmType": "div",
+        "style": {
+         "display": "flex",
+         "justify-content": "center",
+         "margin-bottom": "8px"
+        },
+        "children": [
+         {
+          "elmType": "div",
+          "style": {
+           "width": "46px",
+           "height": "7px",
+           "border-radius": "4px",
+           "background-color": "rgba(255,255,255,0.55)",
+           "border": "1px solid rgba(0,0,0,0.08)"
+          }
+         }
+        ]
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "display": "flex",
+         "align-items": "center"
+        },
+        "children": [
+         {
+          "elmType": "div",
+          "txtContent": "=toUpperCase(substring([$Title], 0, 1) + substring([$field_2], 0, 1))",
+          "customCardProps": {
+           "openOnEvent": "hover",
+           "directionalHint": "rightCenter",
+           "isBeakVisible": true,
+           "formatter": {
+            "elmType": "div",
+            "style": {
+             "width": "280px",
+             "padding": "14px 16px"
+            },
+            "children": [
+             {
+              "elmType": "div",
+              "style": {
+               "height": "6px",
+               "border-radius": "3px",
+               "margin-bottom": "10px",
+               "background-color": "=if([$CouleurBadge] == 'Bleu turquoise', '#1aa3c8', if([$CouleurBadge] == 'Vert', '#009639', if([$CouleurBadge] == 'Bleu institutionnel', '#003da5', if([$CouleurBadge] == 'Jaune', '#ffc72c', if([$CouleurBadge] == 'Rouge', '#da291c', '#64748b')))))"
+              }
+             },
+             {
+              "elmType": "div",
+              "txtContent": "=toUpperCase([$Title]) + ' ' + [$field_2]",
+              "style": {
+               "font-size": "15px",
+               "font-weight": "700",
+               "color": "#111827",
+               "margin-bottom": "8px"
+              }
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Badge",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=if([$CouleurBadge] == '', 'Couleur à définir', 'Badge ' + toLowerCase([$CouleurBadge]))",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Statut",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=if(([$field_3] == '' || [$field_3] == 'À compléter'), 'À compléter', [$field_3])",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Remise",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=if([$field_5] == '', '—', [$field_5])",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Demande du",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=toLocaleDateString([$field_0])",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "En attente",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=if(Number([$remisle]) > 0, 'Remis le ' + toLocaleDateString([$remisle]), floor((Number(@now) - Number([$field_0])) / 86400000) + ' jour(s)')",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Emplacement",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=if([$EmplacementBadge] == 'Avec moi', 'Avec moi', if([$EmplacementBadge] == 'Accueil', 'À l’accueil', 'À définir'))",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "HotBox",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, 'Remise le ' + toLocaleDateString([$field_7]), 'Proposée, à remettre'), 'Non proposée')",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "justify-content": "space-between",
+               "padding": "4px 0",
+               "border-bottom": "1px solid #f3f4f6"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Modifié",
+                "style": {
+                 "color": "#6b7280",
+                 "font-size": "12px",
+                 "margin-right": "16px"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "=toLocaleDateString([$Modified]) + ' par ' + [$Editor.title]",
+                "style": {
+                 "color": "#111827",
+                 "font-size": "12px",
+                 "font-weight": "600",
+                 "text-align": "right"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "txtContent": "=if([$field_8] == '', 'Aucun commentaire', [$field_8])",
+              "style": {
+               "margin-top": "10px",
+               "padding": "8px 10px",
+               "background-color": "#f9fafb",
+               "border-radius": "6px",
+               "color": "#374151",
+               "font-size": "12px",
+               "white-space": "pre-wrap",
+               "max-height": "140px",
+               "overflow": "auto"
+              }
+             }
+            ]
+           }
+          },
+          "style": {
+           "width": "46px",
+           "height": "46px",
+           "min-width": "46px",
+           "border-radius": "50%",
+           "background-color": "#ffffff",
+           "color": "=if([$CouleurBadge] == 'Bleu turquoise', '#1aa3c8', if([$CouleurBadge] == 'Vert', '#009639', if([$CouleurBadge] == 'Bleu institutionnel', '#003da5', if([$CouleurBadge] == 'Jaune', '#8a6a00', if([$CouleurBadge] == 'Rouge', '#da291c', '#64748b')))))",
+           "display": "flex",
+           "align-items": "center",
+           "justify-content": "center",
+           "font-weight": "800",
+           "font-size": "16px",
+           "margin-right": "12px",
+           "box-shadow": "0 1px 3px rgba(0,0,0,0.2)",
+           "cursor": "default"
+          }
+         },
+         {
+          "elmType": "div",
+          "customRowAction": {
+           "action": "defaultClick"
+          },
+          "attributes": {
+           "title": "Ouvrir la fiche"
+          },
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "overflow": "hidden",
+           "flex-grow": "1",
+           "cursor": "pointer"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "txtContent": "=toUpperCase([$Title])",
+            "style": {
+             "font-weight": "800",
+             "font-size": "16px",
+             "color": "=if([$CouleurBadge] == 'Bleu turquoise', '#ffffff', if([$CouleurBadge] == 'Vert', '#ffffff', if([$CouleurBadge] == 'Bleu institutionnel', '#ffffff', if([$CouleurBadge] == 'Jaune', '#3b2f00', if([$CouleurBadge] == 'Rouge', '#ffffff', '#ffffff')))))",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis",
+             "letter-spacing": "0.3px"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "[$field_2]",
+            "style": {
+             "font-size": "13px",
+             "color": "=if([$CouleurBadge] == 'Bleu turquoise', '#ffffff', if([$CouleurBadge] == 'Vert', '#ffffff', if([$CouleurBadge] == 'Bleu institutionnel', '#ffffff', if([$CouleurBadge] == 'Jaune', '#3b2f00', if([$CouleurBadge] == 'Rouge', '#ffffff', '#ffffff')))))",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis",
+             "text-transform": "capitalize"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if([$CouleurBadge] == '', 'Statut à compléter', 'Badge ' + toLowerCase([$CouleurBadge]) + ' · ' + [$field_3])",
+            "style": {
+             "font-size": "11px",
+             "color": "=if([$CouleurBadge] == 'Bleu turquoise', '#ffffff', if([$CouleurBadge] == 'Vert', '#ffffff', if([$CouleurBadge] == 'Bleu institutionnel', '#ffffff', if([$CouleurBadge] == 'Jaune', '#3b2f00', if([$CouleurBadge] == 'Rouge', '#ffffff', '#ffffff')))))",
+             "margin-top": "3px",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis",
+             "font-weight": "600"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "attributes": {
+           "title": "Jours écoulés depuis la demande"
+          },
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "align-items": "center",
+           "padding": "5px 10px",
+           "border-radius": "10px",
+           "margin-left": "8px",
+           "background-color": "#ffffff",
+           "color": "=if(Number([$remisle]) > 0, '#047857', if(floor((Number(@now) - Number([$field_0])) / 86400000) <= 3, '#047857', if(floor((Number(@now) - Number([$field_0])) / 86400000) <= 7, '#b45309', '#b91c1c')))",
+           "box-shadow": "0 1px 3px rgba(0,0,0,0.15)"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "txtContent": "=if(Number([$remisle]) > 0, '✓', 'J+' + floor((Number(@now) - Number([$field_0])) / 86400000))",
+            "style": {
+             "font-size": "15px",
+             "font-weight": "800"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if(Number([$remisle]) > 0, 'remis', if(floor((Number(@now) - Number([$field_0])) / 86400000) > 7, 'en retard', 'en attente'))",
+            "style": {
+             "font-size": "10px",
+             "font-weight": "700",
+             "text-transform": "uppercase",
+             "letter-spacing": "0.3px"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "elmType": "div",
+      "style": {
+       "display": "flex",
+       "flex-direction": "column",
+       "flex-grow": "1",
+       "padding": "12px 16px 14px"
+      },
+      "children": [
+       {
+        "elmType": "div",
+        "style": {
+         "display": "flex",
+         "flex-wrap": "wrap"
+        },
+        "children": [
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "align-items": "center",
+           "padding": "3px 10px",
+           "margin": "0 6px 6px 0",
+           "border-radius": "999px",
+           "font-size": "12px",
+           "font-weight": "500",
+           "background-color": "#ffffff",
+           "color": "#374151",
+           "white-space": "nowrap",
+           "border": "1px solid #e5e7eb"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "=if(indexOf([$field_5], 'Mug') >= 0, 'Gift', 'ContactCard')"
+            },
+            "style": {
+             "font-size": "12px",
+             "margin-right": "5px",
+             "color": "#374151"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if([$field_5] == '', 'Remise à préciser', [$field_5])"
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "align-items": "center",
+           "padding": "3px 10px",
+           "margin": "0 6px 6px 0",
+           "border-radius": "999px",
+           "font-size": "12px",
+           "font-weight": "500",
+           "background-color": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, '#d1fae5', '#fef3c7'), '#ffffff')",
+           "color": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, '#047857', '#b45309'), '#6b7280')",
+           "white-space": "nowrap",
+           "border": "1px solid #e5e7eb"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "Product"
+            },
+            "style": {
+             "font-size": "12px",
+             "margin-right": "5px",
+             "color": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, '#047857', '#b45309'), '#6b7280')"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, 'HotBox remise', 'HotBox à remettre'), 'Sans HotBox')"
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "=if(([$field_3] == '' || [$field_3] == 'À compléter'), 'flex', 'none')",
+           "align-items": "center",
+           "padding": "3px 10px",
+           "margin": "0 6px 6px 0",
+           "border-radius": "999px",
+           "font-size": "12px",
+           "font-weight": "600",
+           "background-color": "#fee2e2",
+           "color": "#b91c1c",
+           "white-space": "nowrap"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "Warning"
+            },
+            "style": {
+             "font-size": "12px",
+             "margin-right": "5px",
+             "color": "#b91c1c"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "Statut à compléter"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "display": "flex",
+         "flex-wrap": "wrap",
+         "padding": "8px 10px",
+         "background-color": "#ffffff",
+         "border-radius": "10px",
+         "border": "1px solid #e5e7eb"
+        },
+        "children": [
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "width": "50%",
+           "box-sizing": "border-box",
+           "padding": "5px 8px 5px 0"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "display": "flex",
+             "align-items": "center"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "Calendar"
+              },
+              "style": {
+               "font-size": "12px",
+               "color": "#6b7280",
+               "margin-right": "6px"
+              }
+             },
+             {
+              "elmType": "span",
+              "txtContent": "Demandé le",
+              "style": {
+               "font-size": "11px",
+               "color": "#6b7280",
+               "text-transform": "uppercase",
+               "letter-spacing": "0.4px"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=toLocaleDateString([$field_0])",
+            "style": {
+             "font-size": "13px",
+             "font-weight": "600",
+             "color": "#111827",
+             "margin-top": "2px",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "width": "50%",
+           "box-sizing": "border-box",
+           "padding": "5px 8px 5px 0"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "display": "flex",
+             "align-items": "center"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "CompletedSolid"
+              },
+              "style": {
+               "font-size": "12px",
+               "color": "#6b7280",
+               "margin-right": "6px"
+              }
+             },
+             {
+              "elmType": "span",
+              "txtContent": "Remis le",
+              "style": {
+               "font-size": "11px",
+               "color": "#6b7280",
+               "text-transform": "uppercase",
+               "letter-spacing": "0.4px"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if(Number([$remisle]) == 0, 'Pas encore', toLocaleDateString([$remisle]))",
+            "style": {
+             "font-size": "13px",
+             "font-weight": "600",
+             "color": "=if(Number([$remisle]) == 0, '#b45309', '#047857')",
+             "margin-top": "2px",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "width": "50%",
+           "box-sizing": "border-box",
+           "padding": "5px 8px 5px 0"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "display": "flex",
+             "align-items": "center"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "POI"
+              },
+              "style": {
+               "font-size": "12px",
+               "color": "#6b7280",
+               "margin-right": "6px"
+              }
+             },
+             {
+              "elmType": "span",
+              "txtContent": "Emplacement",
+              "style": {
+               "font-size": "11px",
+               "color": "#6b7280",
+               "text-transform": "uppercase",
+               "letter-spacing": "0.4px"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if([$EmplacementBadge] == 'Avec moi', 'Avec moi', if([$EmplacementBadge] == 'Accueil', 'À l’accueil', 'À définir'))",
+            "style": {
+             "font-size": "13px",
+             "font-weight": "600",
+             "color": "=if([$EmplacementBadge] == '', '#9ca3af', '#1f2937')",
+             "margin-top": "2px",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "width": "50%",
+           "box-sizing": "border-box",
+           "padding": "5px 8px 5px 0"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "display": "flex",
+             "align-items": "center"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "Product"
+              },
+              "style": {
+               "font-size": "12px",
+               "color": "#6b7280",
+               "margin-right": "6px"
+              }
+             },
+             {
+              "elmType": "span",
+              "txtContent": "HotBox remise",
+              "style": {
+               "font-size": "11px",
+               "color": "#6b7280",
+               "text-transform": "uppercase",
+               "letter-spacing": "0.4px"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, toLocaleDateString([$field_7]), 'Pas encore'), 'Non proposée')",
+            "style": {
+             "font-size": "13px",
+             "font-weight": "600",
+             "color": "=if([$field_6] == 'OUI', if(Number([$field_7]) > 0, '#047857', '#b45309'), '#9ca3af')",
+             "margin-top": "2px",
+             "white-space": "nowrap",
+             "overflow": "hidden",
+             "text-overflow": "ellipsis"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "display": "flex",
+         "align-items": "flex-start",
+         "margin-top": "12px"
+        },
+        "children": [
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "align-items": "center",
+           "width": "62px"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "width": "18px",
+             "height": "18px",
+             "min-width": "18px",
+             "border-radius": "50%",
+             "display": "flex",
+             "align-items": "center",
+             "justify-content": "center",
+             "background-color": "=if(1 == 1, '#10b981', '#ffffff')",
+             "border": "=if(1 == 1, '2px solid #10b981', '2px solid #cbd5e1')"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "CheckMark"
+              },
+              "style": {
+               "font-size": "10px",
+               "color": "#ffffff",
+               "display": "=if(1 == 1, 'block', 'none')"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "Demande",
+            "style": {
+             "font-size": "10px",
+             "margin-top": "4px",
+             "text-align": "center",
+             "color": "=if(1 == 1, '#047857', '#6b7280')",
+             "font-weight": "=if(1 == 1, '600', '400')"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "flex-grow": "1",
+           "height": "2px",
+           "margin-top": "8px",
+           "background-color": "=if(([$field_3] != '' && [$field_3] != 'À compléter'), '#10b981', '#d1d5db')"
+          }
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "align-items": "center",
+           "width": "62px"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "width": "18px",
+             "height": "18px",
+             "min-width": "18px",
+             "border-radius": "50%",
+             "display": "flex",
+             "align-items": "center",
+             "justify-content": "center",
+             "background-color": "=if(([$field_3] != '' && [$field_3] != 'À compléter'), '#10b981', '#ffffff')",
+             "border": "=if(([$field_3] != '' && [$field_3] != 'À compléter'), '2px solid #10b981', '2px solid #cbd5e1')"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "CheckMark"
+              },
+              "style": {
+               "font-size": "10px",
+               "color": "#ffffff",
+               "display": "=if(([$field_3] != '' && [$field_3] != 'À compléter'), 'block', 'none')"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "Statut",
+            "style": {
+             "font-size": "10px",
+             "margin-top": "4px",
+             "text-align": "center",
+             "color": "=if(([$field_3] != '' && [$field_3] != 'À compléter'), '#047857', '#6b7280')",
+             "font-weight": "=if(([$field_3] != '' && [$field_3] != 'À compléter'), '600', '400')"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "flex-grow": "1",
+           "height": "2px",
+           "margin-top": "8px",
+           "background-color": "=if([$EmplacementBadge] != '', '#10b981', '#d1d5db')"
+          }
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "align-items": "center",
+           "width": "62px"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "width": "18px",
+             "height": "18px",
+             "min-width": "18px",
+             "border-radius": "50%",
+             "display": "flex",
+             "align-items": "center",
+             "justify-content": "center",
+             "background-color": "=if([$EmplacementBadge] != '' || Number([$remisle]) > 0, '#10b981', '#ffffff')",
+             "border": "=if([$EmplacementBadge] != '' || Number([$remisle]) > 0, '2px solid #10b981', '2px solid #cbd5e1')"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "CheckMark"
+              },
+              "style": {
+               "font-size": "10px",
+               "color": "#ffffff",
+               "display": "=if([$EmplacementBadge] != '' || Number([$remisle]) > 0, 'block', 'none')"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "Badge prêt",
+            "style": {
+             "font-size": "10px",
+             "margin-top": "4px",
+             "text-align": "center",
+             "color": "=if([$EmplacementBadge] != '' || Number([$remisle]) > 0, '#047857', '#6b7280')",
+             "font-weight": "=if([$EmplacementBadge] != '' || Number([$remisle]) > 0, '600', '400')"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "flex-grow": "1",
+           "height": "2px",
+           "margin-top": "8px",
+           "background-color": "=if(Number([$remisle]) > 0, '#10b981', '#d1d5db')"
+          }
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "flex-direction": "column",
+           "align-items": "center",
+           "width": "62px"
+          },
+          "children": [
+           {
+            "elmType": "div",
+            "style": {
+             "width": "18px",
+             "height": "18px",
+             "min-width": "18px",
+             "border-radius": "50%",
+             "display": "flex",
+             "align-items": "center",
+             "justify-content": "center",
+             "background-color": "=if(Number([$remisle]) > 0, '#10b981', '#ffffff')",
+             "border": "=if(Number([$remisle]) > 0, '2px solid #10b981', '2px solid #cbd5e1')"
+            },
+            "children": [
+             {
+              "elmType": "span",
+              "attributes": {
+               "iconName": "CheckMark"
+              },
+              "style": {
+               "font-size": "10px",
+               "color": "#ffffff",
+               "display": "=if(Number([$remisle]) > 0, 'block', 'none')"
+              }
+             }
+            ]
+           },
+           {
+            "elmType": "span",
+            "txtContent": "Remis",
+            "style": {
+             "font-size": "10px",
+             "margin-top": "4px",
+             "text-align": "center",
+             "color": "=if(Number([$remisle]) > 0, '#047857', '#6b7280')",
+             "font-weight": "=if(Number([$remisle]) > 0, '600', '400')"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "display": "=if([$field_8] == '', 'none', 'flex')",
+         "align-items": "flex-start",
+         "margin-top": "10px",
+         "padding": "6px 8px",
+         "border-left": "3px solid #94a3b8",
+         "background-color": "rgba(255,255,255,0.7)"
+        },
+        "children": [
+         {
+          "elmType": "span",
+          "attributes": {
+           "iconName": "Comment"
+          },
+          "style": {
+           "font-size": "12px",
+           "color": "#64748b",
+           "margin-right": "6px",
+           "margin-top": "2px"
+          }
+         },
+         {
+          "elmType": "span",
+          "txtContent": "[$field_8]",
+          "style": {
+           "font-size": "12px",
+           "color": "#374151",
+           "font-style": "italic",
+           "max-height": "34px",
+           "overflow": "hidden",
+           "line-height": "17px"
+          }
+         }
+        ]
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "flex-grow": "1"
+        }
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "display": "=if(Number([$remisle]) == 0, 'block', 'none')",
+         "margin-top": "12px"
+        },
+        "children": [
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex",
+           "align-items": "center",
+           "margin-bottom": "6px"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "txtContent": "Où est le badge ?",
+            "style": {
+             "font-size": "11px",
+             "font-weight": "700",
+             "color": "#374151",
+             "text-transform": "uppercase",
+             "letter-spacing": "0.5px"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "à indiquer",
+            "style": {
+             "display": "=if([$EmplacementBadge] == '', 'block', 'none')",
+             "margin-left": "8px",
+             "font-size": "11px",
+             "color": "#b91c1c",
+             "font-weight": "600"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "flex"
+          },
+          "children": [
+           {
+            "elmType": "button",
+            "customRowAction": {
+             "action": "setValue",
+             "actionInput": {
+              "EmplacementBadge": "Avec moi"
+             }
+            },
+            "attributes": {
+             "title": "Avec moi : je l’ai sur moi"
+            },
+            "style": {
+             "flex-grow": "1",
+             "width": "50%",
+             "display": "flex",
+             "align-items": "center",
+             "text-align": "left",
+             "margin": "0 4px 0 0",
+             "padding": "9px 10px",
+             "border-radius": "10px",
+             "cursor": "pointer",
+             "background-color": "=if([$EmplacementBadge] == 'Avec moi', '#1f2937', '#ffffff')",
+             "border": "=if([$EmplacementBadge] == 'Avec moi', '2px solid #1f2937', '1px dashed #cbd5e1')",
+             "box-shadow": "=if([$EmplacementBadge] == 'Avec moi', '0 2px 6px rgba(15,23,42,0.25)', 'none')"
+            },
+            "children": [
+             {
+              "elmType": "div",
+              "style": {
+               "width": "32px",
+               "height": "32px",
+               "min-width": "32px",
+               "border-radius": "8px",
+               "display": "flex",
+               "align-items": "center",
+               "justify-content": "center",
+               "margin-right": "8px",
+               "background-color": "=if([$EmplacementBadge] == 'Avec moi', 'rgba(255,255,255,0.15)', '#f3f4f6')"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "attributes": {
+                 "iconName": "=if([$EmplacementBadge] == 'Avec moi', 'CheckMark', 'Contact')"
+                },
+                "style": {
+                 "font-size": "16px",
+                 "color": "=if([$EmplacementBadge] == 'Avec moi', '#ffffff', '#4b5563')"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "flex-direction": "column",
+               "overflow": "hidden"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "Avec moi",
+                "style": {
+                 "font-size": "13px",
+                 "font-weight": "700",
+                 "color": "=if([$EmplacementBadge] == 'Avec moi', '#ffffff', '#1f2937')",
+                 "white-space": "nowrap"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "Je l’ai sur moi",
+                "style": {
+                 "font-size": "11px",
+                 "color": "=if([$EmplacementBadge] == 'Avec moi', '#d1d5db', '#6b7280')",
+                 "white-space": "nowrap"
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "elmType": "button",
+            "customRowAction": {
+             "action": "setValue",
+             "actionInput": {
+              "EmplacementBadge": "Accueil"
+             }
+            },
+            "attributes": {
+             "title": "À l’accueil : déposé à l’accueil"
+            },
+            "style": {
+             "flex-grow": "1",
+             "width": "50%",
+             "display": "flex",
+             "align-items": "center",
+             "text-align": "left",
+             "margin": "0 0 0 4px",
+             "padding": "9px 10px",
+             "border-radius": "10px",
+             "cursor": "pointer",
+             "background-color": "=if([$EmplacementBadge] == 'Accueil', '#1f2937', '#ffffff')",
+             "border": "=if([$EmplacementBadge] == 'Accueil', '2px solid #1f2937', '1px dashed #cbd5e1')",
+             "box-shadow": "=if([$EmplacementBadge] == 'Accueil', '0 2px 6px rgba(15,23,42,0.25)', 'none')"
+            },
+            "children": [
+             {
+              "elmType": "div",
+              "style": {
+               "width": "32px",
+               "height": "32px",
+               "min-width": "32px",
+               "border-radius": "8px",
+               "display": "flex",
+               "align-items": "center",
+               "justify-content": "center",
+               "margin-right": "8px",
+               "background-color": "=if([$EmplacementBadge] == 'Accueil', 'rgba(255,255,255,0.15)', '#f3f4f6')"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "attributes": {
+                 "iconName": "=if([$EmplacementBadge] == 'Accueil', 'CheckMark', 'POI')"
+                },
+                "style": {
+                 "font-size": "16px",
+                 "color": "=if([$EmplacementBadge] == 'Accueil', '#ffffff', '#4b5563')"
+                }
+               }
+              ]
+             },
+             {
+              "elmType": "div",
+              "style": {
+               "display": "flex",
+               "flex-direction": "column",
+               "overflow": "hidden"
+              },
+              "children": [
+               {
+                "elmType": "span",
+                "txtContent": "À l’accueil",
+                "style": {
+                 "font-size": "13px",
+                 "font-weight": "700",
+                 "color": "=if([$EmplacementBadge] == 'Accueil', '#ffffff', '#1f2937')",
+                 "white-space": "nowrap"
+                }
+               },
+               {
+                "elmType": "span",
+                "txtContent": "Déposé à l’accueil",
+                "style": {
+                 "font-size": "11px",
+                 "color": "=if([$EmplacementBadge] == 'Accueil', '#d1d5db', '#6b7280')",
+                 "white-space": "nowrap"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "elmType": "div",
+        "style": {
+         "display": "flex",
+         "align-items": "center",
+         "margin-top": "12px",
+         "padding-top": "12px",
+         "border-top": "1px solid rgba(0,0,0,0.08)"
+        },
+        "children": [
+         {
+          "elmType": "button",
+          "customRowAction": {
+           "action": "defaultClick"
+          },
+          "attributes": {
+           "title": "Ouvrir la fiche",
+           "class": "ms-bgColor-neutralLighter--hover"
+          },
+          "style": {
+           "width": "32px",
+           "height": "32px",
+           "border": "1px solid #e5e7eb",
+           "border-radius": "8px",
+           "background-color": "#ffffff",
+           "cursor": "pointer",
+           "margin-right": "6px",
+           "display": "flex",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "OpenInNewWindow"
+            },
+            "style": {
+             "font-size": "14px",
+             "color": "#374151"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "button",
+          "customRowAction": {
+           "action": "editProps"
+          },
+          "attributes": {
+           "title": "Modifier la fiche",
+           "class": "ms-bgColor-neutralLighter--hover"
+          },
+          "style": {
+           "width": "32px",
+           "height": "32px",
+           "border": "1px solid #e5e7eb",
+           "border-radius": "8px",
+           "background-color": "#ffffff",
+           "cursor": "pointer",
+           "margin-right": "6px",
+           "display": "flex",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "Edit"
+            },
+            "style": {
+             "font-size": "14px",
+             "color": "#374151"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "button",
+          "customRowAction": {
+           "action": "setValue",
+           "actionInput": {
+            "field_7": "=@now"
+           }
+          },
+          "attributes": {
+           "title": "HotBox remise aujourd’hui",
+           "class": "ms-bgColor-neutralLighter--hover"
+          },
+          "style": {
+           "width": "32px",
+           "height": "32px",
+           "border": "1px solid #e5e7eb",
+           "border-radius": "8px",
+           "background-color": "#ffffff",
+           "cursor": "pointer",
+           "margin-right": "6px",
+           "display": "=if([$field_6] == 'OUI' && Number([$field_7]) == 0, 'flex', 'none')",
+           "align-items": "center",
+           "justify-content": "center"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "Product"
+            },
+            "style": {
+             "font-size": "14px",
+             "color": "#374151"
+            }
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "flex-grow": "1"
+          }
+         },
+         {
+          "elmType": "button",
+          "customRowAction": {
+           "action": "setValue",
+           "actionInput": {
+            "remisle": "=@now"
+           }
+          },
+          "attributes": {
+           "title": "Renseigne « Remis le » avec la date du jour"
+          },
+          "style": {
+           "display": "=if(Number([$remisle]) == 0, 'flex', 'none')",
+           "align-items": "center",
+           "padding": "8px 14px",
+           "border": "none",
+           "border-radius": "8px",
+           "cursor": "pointer",
+           "background-color": "#1f2937",
+           "color": "#ffffff",
+           "font-size": "13px",
+           "font-weight": "700"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "CheckMark"
+            },
+            "style": {
+             "font-size": "12px",
+             "margin-right": "6px"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "Badge remis"
+           }
+          ]
+         },
+         {
+          "elmType": "div",
+          "style": {
+           "display": "=if(Number([$remisle]) == 0, 'none', 'flex')",
+           "align-items": "center",
+           "color": "#047857",
+           "font-size": "13px",
+           "font-weight": "700"
+          },
+          "children": [
+           {
+            "elmType": "span",
+            "attributes": {
+             "iconName": "CompletedSolid"
+            },
+            "style": {
+             "margin-right": "6px"
+            }
+           },
+           {
+            "elmType": "span",
+            "txtContent": "='Remis le ' + toLocaleDateString([$remisle])"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

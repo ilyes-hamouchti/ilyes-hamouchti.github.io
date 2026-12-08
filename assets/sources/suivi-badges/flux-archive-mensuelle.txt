@@ -1,0 +1,20 @@
+FLUX POWER AUTOMATE « ARCHIVE MENSUELLE »
+Déclencheur : Périodicité, 1 mois, le 1er à 06:00, fuseau (UTC+01:00) Paris
+
+MoisArchive – Message (Composer) – Entrées :
+formatDateTime(addDays(startOfMonth(utcNow()),-1),'yyyy-MM')
+
+Elements – SharePoint Obtenir les éléments – Requête de filtre :
+concat('field_0 ge ''', formatDateTime(addHours(startOfMonth(addDays(startOfMonth(utcNow()),-1)),-12),'yyyy-MM-ddTHH:mm:ssZ'), ''' and field_0 lt ''', formatDateTime(addHours(startOfMonth(utcNow()),-12),'yyyy-MM-ddTHH:mm:ssZ'), '''')
+Nombre supérieur : 5000
+
+Selection – Sélectionner (De : body/value de Elements), Carte en mode texte :
+concat(replace(replace(replace(first(split(last(split(string(coalesce(item()?['Title'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['field_2'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', if(empty(item()?['field_0']),'',formatDateTime(item()?['field_0'],'dd/MM/yyyy')), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['field_3'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['CouleurBadge'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['field_5'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', if(empty(item()?['remisle']),'',formatDateTime(item()?['remisle'],'dd/MM/yyyy')), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['EmplacementBadge'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['field_6'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''), ';', if(empty(item()?['field_7']),'',formatDateTime(item()?['field_7'],'dd/MM/yyyy')), ';', replace(replace(replace(first(split(last(split(string(coalesce(item()?['field_8'],'')),'"Value":"')),'"')),';',','),decodeUriComponent('%0A'),' '),decodeUriComponent('%0D'),''))
+
+ContenuCSV – Message (Composer) – Entrées :
+concat(decodeUriComponent('%EF%BB%BF'), 'Nom;Prénom;Date création;Statut;Couleur badge;Remise;Remis le;Emplacement;HotBox proposée;HotBox remise le;Commentaires', decodeUriComponent('%0D%0A'), join(body('Selection'), decodeUriComponent('%0D%0A')))
+
+FichierArchive – SharePoint Créer un fichier :
+Dossier : /Shared Documents/General/Archives badges (choisi avec l'icône dossier)
+Nom : concat('Badges_', outputs('MoisArchive'), '.csv')
+Contenu : Sorties de ContenuCSV

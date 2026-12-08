@@ -1,0 +1,26 @@
+COLONNES CALCULÉES (Paramètres de la liste > Créer une colonne > Calculée)
+Séparateur « ; » pour un site en français (« , » sinon). Insérer les noms de colonnes
+par double-clic dans la liste « Insérer une colonne » pour éviter les fautes.
+
+EtatRemise        (Une seule ligne de texte)
+=IF(ISBLANK([Remis le]);"À remettre";"Remis")
+
+DelaiRemise       (Nombre, 0 décimale)
+=IF(ISBLANK([Remis le]);"";DATEDIF([Date création];[Remis le];"d"))
+
+MoisDemande       (Une seule ligne de texte)
+=YEAR([Date création])&"-"&TEXT(MONTH([Date création]);"00")
+
+CouleurBadge      (Une seule ligne de texte) – couleur du porte-badge déduite du statut
+=IF(OR(ISNUMBER(SEARCH("cdd";[Statut]));ISNUMBER(SEARCH("altern";[Statut])));"Vert";IF(ISNUMBER(SEARCH("visit";[Statut]));"Jaune";IF(OR(ISNUMBER(SEARCH("oubli";[Statut]));ISNUMBER(SEARCH("substitu";[Statut])));"Rouge";IF(OR(ISNUMBER(SEARCH("prestat";[Statut]));ISNUMBER(SEARCH("rim";[Statut]));ISNUMBER(SEARCH("stagi";[Statut]));ISNUMBER(SEARCH("extern";[Statut]));ISNUMBER(SEARCH("consult";[Statut])));"Bleu institutionnel";IF(OR(ISBLANK([Statut]);[Statut]="À compléter");"";"Bleu turquoise")))))
+
+DebutMois         (Date et heure, date uniquement)
+=DATE(YEAR([Date création]);MONTH([Date création]);1)
+
+FinMois           (Date et heure, date uniquement)
+=DATE(YEAR([Date création]);MONTH([Date création])+1;1)-1
+
+FILTRE « MOIS EN COURS » (vues Tous les éléments et Statistiques)
+DebutMois  est inférieur ou égal à  [Aujourd'hui]   Et
+FinMois    est supérieur ou égal à  [Aujourd'hui]   Ou
+EtatRemise est égal à               À remettre
