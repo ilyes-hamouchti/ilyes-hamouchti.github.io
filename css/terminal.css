@@ -405,3 +405,5 @@ body.veille-react, body.veille-node { --accent: var(--couleur-veille); --accent-
   .pluie-code, .terminal, .progression-lecture, .cv-dialogue, .citation-autre, .depots { display: none !important; }
   .jauge i { --remplissage: var(--niveau); }
 }
+.alternance-realisations { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: var(--texte-secondaire); }
+.alternance-realisations a { color: var(--accent); }

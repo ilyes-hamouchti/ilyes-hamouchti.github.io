@@ -120,10 +120,12 @@
   <link rel="stylesheet" href="css/animations.css?v=terminal-1">
   <link rel="stylesheet" href="css/theme.css?v=terminal-1">
   <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
+  <link rel="stylesheet" href="css/projets.css?v=projets-1">
   <script src="js/vendor/react-portfolio.js" defer></script>
   <script src="js/animations.js?v=terminal-1" defer></script>
   <script src="js/navigation.js?v=atlas-1" defer></script>
   <script src="js/effets.js?v=terminal-1" defer></script>
+  <script src="js/badges-demo.js?v=projets-1" defer></script>
 </head>
 <body>
   <a class="aller-contenu" href="#contenu">Aller au contenu</a>
@@ -165,6 +167,32 @@
       <img src="assets/images/suivi-badges.jpg" width="1500" height="844" alt="Trois cartes de badge colorées en turquoise, vert et bleu, avec compteur de jours, frise d’avancement et boutons Avec moi et À l’accueil">
       <figcaption>Les cartes de la vue Galerie, aux couleurs des porte-badges. Illustration reconstituée à partir du code réel, avec des données fictives.</figcaption>
     </figure>
+
+    <section class="section" aria-labelledby="titre-demo">
+      <div class="intro-section"><p class="repere">Démonstration interactive</p><h2 id="titre-demo">Essayez<br>l’outil.</h2><p>La même logique que dans SharePoint : couleur du porte-badge calculée depuis le statut, compteur J+n, emplacement du badge et remise en un clic. Lancez aussi les deux flux automatiques.</p></div>
+      <p class="note-demo">Reconstitution dans le navigateur avec des données fictives (noms inventés, dates calculées à partir d’aujourd’hui). Aucune donnée de l’entreprise n’est utilisée, rien n’est enregistré.</p>
+      <p id="demo-sans-js" class="encadre">Activez JavaScript pour utiliser la démonstration. Le rendu des cartes est visible plus bas.</p>
+      <div class="demo-badges" id="demo-badges" hidden>
+        <div class="demo-barre">
+          <span class="demo-titre">Liste « Badges » · Teams › Général</span>
+          <ul class="demo-onglets" role="tablist" aria-label="Vues de la liste">
+            <li><button type="button" role="tab" data-vue="cartes" aria-selected="true" aria-controls="demo-zone">Cartes à remettre</button></li>
+            <li><button type="button" role="tab" data-vue="lignes" aria-selected="false" aria-controls="demo-zone">Tous les éléments</button></li>
+            <li><button type="button" role="tab" data-vue="stats" aria-selected="false" aria-controls="demo-zone">Statistiques</button></li>
+          </ul>
+        </div>
+        <div class="demo-zone" id="demo-zone" role="tabpanel"></div>
+        <div class="demo-resume" aria-label="Compteurs"></div>
+        <div class="demo-outils">
+          <button class="demo-action" type="button" data-flux="alerte">▶ Flux « Alerte badges » (8 h 30)</button>
+          <button class="demo-action" type="button" data-flux="archive">▶ Flux « Archive mensuelle » (le 1er)</button>
+          <button class="demo-action" type="button" data-flux="reset">↺ Réinitialiser</button>
+        </div>
+        <div class="demo-sortie" aria-live="polite"></div>
+        <p class="sr-only" id="demo-annonce" aria-live="polite"></p>
+      </div>
+    </section>
+
 
     <div class="fiche-grille">
       <section>
@@ -245,7 +273,7 @@
       <a class="bouton bouton-principal" href="https://github.com/ilyes-hamouchti/ilyes-hamouchti.github.io/tree/main/assets/sources/suivi-badges">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>
       <a class="bouton" href="assets/docs/Dossier-projet-suivi-badges.pdf">Lire le dossier complet (PDF)</a>
       <a class="bouton" href="index.html#projets">← Tous les projets</a>
-      <a class="bouton" href="projet-simmu-impot.html">Projet suivant <span aria-hidden="true">→</span></a>
+      <a class="bouton" href="projet-powerbi-sites.html">Projet suivant <span aria-hidden="true">→</span></a>
     </div>
   </main>
 

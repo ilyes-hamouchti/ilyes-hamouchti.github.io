@@ -22,12 +22,14 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 | `projet-eyes-contact.html` | Fiche détaillée d’EYE’s.Contact |
 | `projet-veille-recrutement.html` | Fiche détaillée de la veille et des candidatures automatisées |
 | `projet-atlas.html` | Fiche détaillée d’ATLAS avec sa vue 3D interactive, des extraits de code et les compétences BTS SIO |
-| `projet-suivi-badges.html` | Fiche détaillée du suivi des badges d’accueil (SharePoint, Teams, Power Automate) ; sources dans `assets/sources/suivi-badges/`, dossier PDF dans `assets/docs/` |
+| `projet-suivi-badges.html` | Fiche détaillée du suivi des badges d’accueil (SharePoint, Teams, Power Automate) ; sources dans `assets/sources/suivi-badges/`, dossier PDF dans `assets/docs/` ; démonstration interactive (`js/badges-demo.js`) |
+| `projet-powerbi-sites.html` | Projet 06 : tableau de bord Power BI des sites, réalisé en alternance, décortiqué visuel par visuel avec un explorateur interactif (`js/powerbi.js`) |
 | `mentions-legales.html` | Informations de publication, données et sécurité |
 | `css/style.css` | Couleurs du mode nuit, mise en page et version mobile |
 | `css/animations.css` | Apparitions, survols et réduction des mouvements |
 | `css/theme.css` | Palette jour, bouton soleil/lune et fondu entre les thèmes |
 | `css/terminal.css` | Thème terminal : terminal, glitch, CV, GitHub, jauges, veilles, citation |
+| `css/projets.css` | Démo du suivi des badges, explorateur Power BI, tableaux lisibles en fiches sur mobile |
 | `css/atlas3d.css` | Vue 3D d’ATLAS, extraits de code et tableau des compétences de la fiche ATLAS |
 | `js/securite.js` | Protections : anti-clickjacking, liens externes sécurisés |
 | `js/navigation.js` | Composants React Navigation et BoutonAnimations, menu mobile et section active |
@@ -38,6 +40,8 @@ Ouvrir `index.html` par un double-clic. Garder les fichiers et dossiers ensemble
 | `js/cv.js` | Affichage du CV dans une fenêtre et téléchargement avec progression |
 | `js/github.js` | Dépôts publics chargés depuis l’API GitHub |
 | `js/citation.js` | Citation tech du jour |
+| `js/badges-demo.js` | Démo du suivi des badges : vues, compteur J+n, remise en un clic, simulation des flux (alerte Teams, archive CSV téléchargeable) |
+| `js/powerbi.js` | Explorateur du rapport Power BI : choix d’un visuel, explication associée, simulation du segment |
 | `js/atlas3d.js` | Scène 3D d’ATLAS (three.js) : modules en orbite, ordres simulés, fiche du module choisi ; se met en pause avec le bouton « Animations » |
 | `js/vendor/` | Bibliothèques React et three.js r128 (avec ses commandes d’orbite) et leurs licences MIT ; ne pas modifier leur code minifié |
 | `scripts/` et `package.json` | Outils facultatifs pour reconstruire la bibliothèque React locale |
@@ -68,6 +72,19 @@ Les polices utilisent celles de l’appareil du visiteur. Il n’y a aucun tél�
 4. Remplacer le chemin de l’image et son texte `alt`. Indiquer ses dimensions réelles avec `width` et `height`.
 5. Dans `index.html`, dupliquer un `<article class="projet-apercu">` et corriger ses deux liens.
 6. Ajouter seulement les liens de dépôt ou de démonstration qui existent. Ne pas remplacer un lien manquant par `href="#"`.
+
+## Montrer le vrai rendu du rapport Power BI
+
+`projet-powerbi-sites.html` reconstitue le rapport à partir de la structure du fichier `.pbix` (positions, champs, couleurs, filtres), sans les données de l’entreprise. Pour montrer le rendu réel :
+
+1. Ouvrir le rapport dans Power BI, masquer ou flouter les informations internes, puis faire une capture de la page entière.
+2. L’enregistrer en JPEG sous `assets/images/powerbi-rapport.jpg` (environ 1600 pixels de large).
+3. Dans `projet-powerbi-sites.html`, ajouter juste après le bloc `<div class="pbi-cadre">…</div>` :
+   `<figure class="grand-visuel"><img src="assets/images/powerbi-rapport.jpg" alt="Capture du rapport Power BI réel" width="1600" height="900" loading="lazy"><figcaption>Rendu réel du rapport (informations internes masquées).</figcaption></figure>`
+   en remplaçant `width` et `height` par les dimensions exactes de l’image.
+4. Pour changer aussi l’aperçu de l’accueil, remplacer `assets/images/powerbi-apercu.jpg` et corriger `width` et `height` dans `index.html`.
+
+Ne pas publier le fichier `.pbix` : il contient les données de l’entreprise. Un lien « Publier sur le web » de Power BI rend le rapport public pour tout le monde ; ne l’utiliser qu’avec l’accord écrit de l’entreprise.
 
 ## Compléter une veille
 

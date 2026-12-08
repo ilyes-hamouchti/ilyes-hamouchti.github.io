@@ -1,3 +1,11 @@
+# Vérifications du projet Power BI et de la démo des badges, 8 décembre 2026
+
+- Nouvelle fiche `projet-powerbi-sites.html` (carte 06 sur l’accueil, entrée dans `sitemap.xml`, image de partage `og-powerbi-sites.jpg`) ; chaîne « Projet suivant » : badges → Power BI → Simmu-Impôt. Liens vers les deux projets ajoutés dans la carte de l’alternance.
+- Sept pages (accueil et six fiches) ouvertes dans Chromium à 320, 768 et 1440 pixels, thèmes sombre et clair : 42 contrôles sans erreur console, sans violation de la CSP (Trusted Types compris), sans ressource manquante ni débordement horizontal.
+- Démo des badges : trois vues, « Badge remis » (5 → 4 à remettre, annonce accessible), message d’alerte Teams, téléchargement réel de `Badges_2026-11.csv`, réinitialisation. Données fictives uniquement.
+- Explorateur Power BI : clic sur un visuel, Précédent/Suivant, flèches du clavier ; segment simulé (type choisi à pleine opacité, autres à 0,12).
+- Le fichier `.pbix` n’est pas publié ; ses identifiants internes n’apparaissent pas dans le site. Les données du modèle (compressées) n’ont pas été lues : la page montre des formes de démonstration, sans valeurs réelles.
+
 # Vérifications du projet Suivi des badges d’accueil, 8 décembre 2026
 
 - Nouvelle fiche `projet-suivi-badges.html`, carte 05 sur l’accueil, entrée dans `sitemap.xml` (9 adresses) ; le bouton « Projet suivant » de la fiche ATLAS mène à cette fiche, qui mène à Simmu-Impôt.
