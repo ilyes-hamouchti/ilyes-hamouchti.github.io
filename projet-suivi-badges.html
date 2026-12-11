@@ -120,7 +120,7 @@
   <link rel="stylesheet" href="css/animations.css?v=terminal-1">
   <link rel="stylesheet" href="css/theme.css?v=terminal-1">
   <link rel="stylesheet" href="css/terminal.css?v=terminal-1">
-  <link rel="stylesheet" href="css/projets.css?v=projets-1">
+  <link rel="stylesheet" href="css/projets.css?v=projets-2">
   <script src="js/vendor/react-portfolio.js" defer></script>
   <script src="js/animations.js?v=terminal-1" defer></script>
   <script src="js/navigation.js?v=atlas-1" defer></script>
@@ -204,7 +204,7 @@
         <h2>Ce que fait la solution</h2>
         <ul>
           <li>Vue principale avec liseré d’urgence, avatar par statut et actions en un clic (remis aujourd’hui, HotBox remise, modifier)</li>
-          <li>Emplacement du badge, « avec moi » ou « à l’accueil », choisi en un clic et visible par couleur</li>
+          <li>Emplacement du badge « à l’accueil » signalé en un clic et visible par couleur</li>
           <li>Cartes aux couleurs des porte-badges, avec compteur J+n et frise d’avancement</li>
           <li>Statistiques par état, statut, couleur de badge et mois, sans licence</li>
           <li>Remise à zéro automatique chaque mois, historique conservé</li>
@@ -268,6 +268,97 @@
       <img src="assets/images/suivi-badges-flux-alerte.jpg" width="1234" height="946" alt="Les blocs du flux Alerte badges" loading="lazy">
       <figcaption>Le flux « Alerte badges » : message Teams les jours ouvrés s’il reste des badges en attente depuis plus de 7 jours.</figcaption>
     </figure>
+
+    <section class="section" aria-labelledby="titre-chrono">
+      <div class="intro-section"><p class="repere">Approfondissement</p><h2 id="titre-chrono">Le projet,<br>étape par étape.</h2><p>Du tableau brut à l’outil présenté en réunion GO / NO GO, puis audité en production.</p></div>
+      <ol class="chronologie">
+        <li><span class="date">Début novembre 2026</span><strong>Point de départ</strong><p>Une liste SharePoint brute dans l’équipe Teams de l’accueil : une ligne par badge, aucune vue, aucun indicateur.</p></li>
+        <li><span class="date">Analyse</span><strong>Recueil du besoin et des contraintes</strong><p>Voir les badges en retard et où ils se trouvent, compter les remises. Contraintes : droits de simple membre, pas de script, pas de licence en plus.</p></li>
+        <li><span class="date">Données</span><strong>Colonnes calculées</strong><p>État de la remise, délai en jours, mois de la demande, couleur du porte-badge déduite du statut par mots-clés.</p></li>
+        <li><span class="date">Affichage</span><strong>Trois vues mises en forme en JSON</strong><p>Lignes enrichies avec actions en un clic, statistiques groupées avec barres proportionnelles, galerie de cartes aux couleurs des porte-badges avec compteur J+n.</p></li>
+        <li><span class="date">Correction</span><strong>Cartes grises au premier essai</strong><p>Le nom interne de la colonne couleur contenait une faute de frappe figée à la création. Le JSON a été aligné sur ce nom interne.</p></li>
+        <li><span class="date">Automatisation</span><strong>Deux flux Power Automate</strong><p>Archive mensuelle en CSV puis remise à zéro de la liste, et alerte Teams des badges en attente depuis plus de 7 jours. Chaque erreur a été lue, comprise et corrigée.</p></li>
+        <li><span class="date">Sécurité</span><strong>Vue « Brut » et historique des versions</strong><p>Une vue sans mise en forme rend le menu de ligne accessible : on revient à une version précédente en trois clics.</p></li>
+        <li><span class="date">Ergonomie</span><strong>Recherche par nom</strong><p>Un onglet Teams dédié donne accès à la barre de recherche native de SharePoint, que la mise en forme JSON ne peut pas contenir.</p></li>
+        <li><span class="date">9 décembre 2026</span><strong>Documentation</strong><p>Manuel complet de l’outil et dossier projet, déposés dans l’équipe.</p></li>
+        <li><span class="date">10 décembre 2026</span><strong>Réunion GO / NO GO</strong><p>Présentation de l’outil, de la démarche et des automatisations au responsable.</p></li>
+        <li><span class="date">11 décembre 2026</span><strong>Audit en production</strong><p>Relevé complet dans Teams : vues, documents, historique des flux. Quatre anomalies identifiées et documentées (ci-dessous).</p></li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="titre-reel">
+      <div class="intro-section"><p class="repere">En production</p><h2 id="titre-reel">L’outil réel,<br>dans Teams.</h2><p>Captures prises dans l’équipe Teams le 11 décembre 2026. Noms, prénoms, auteurs et nom de la liste sont floutés.</p></div>
+      <div class="galerie-captures">
+        <figure>
+          <img src="assets/images/suivi-badges-reel-cartes.jpg" width="1018" height="735" alt="Deux cartes de badge bleues marquées Remis, avec dates de demande et de remise et frise d’avancement complète" loading="lazy">
+          <figcaption>Vue « Cartes à remettre » : couleur du porte-badge, frise Demande › Statut › Badge prêt › Remis.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/suivi-badges-reel-cartes-retard.jpg" width="1018" height="735" alt="Carte turquoise avec pastille J+24 En retard, et carte avec tuile À l’accueil et bouton Badge remis" loading="lazy">
+          <figcaption>Badge en retard (J+24), emplacement « À l’accueil » et bouton « Badge remis ».</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/suivi-badges-reel-vue-brut.jpg" width="1018" height="735" alt="Vue Brut de la liste avec pastilles À remettre, statuts colorés et type de remise" loading="lazy">
+          <figcaption>Vue « Brut » : sert à l’historique des versions ; les pastilles de colonnes restent lisibles.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/suivi-badges-reel-flux.jpg" width="999" height="695" alt="Panneau Flux de travail de la liste avec les flux Archive mensuelle badges et Alerte badges non récupérés, tous deux actifs" loading="lazy">
+          <figcaption>Les deux flux rattachés à la liste, actifs, pilotables depuis Teams.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/suivi-badges-reel-flux-alerte.jpg" width="999" height="695" alt="Détail du flux Alerte : prochaine exécution lundi 8 h 30, exécutions quotidiennes réussies" loading="lazy">
+          <figcaption>Flux « Alerte » : jours ouvrés à 8 h 30, exécutions réussies.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/suivi-badges-reel-documents.jpg" width="999" height="460" alt="Bibliothèque Documents avec le dossier Archives badges, le dossier General et le manuel PDF" loading="lazy">
+          <figcaption>Documents de l’équipe : dossier « Archives badges » et manuel de l’outil.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-recette">
+      <div class="intro-section"><p class="repere">Recette et incidents</p><h2 id="titre-recette">Ce que l’audit<br>a révélé.</h2><p>Un outil « qui marche » n’est pas un outil vérifié. L’audit du 11 décembre a comparé ce qui était prévu à ce qui tourne vraiment.</p></div>
+      <div class="tableau-defilant">
+        <table class="tableau">
+          <thead><tr><th scope="col">Anomalie</th><th scope="col">Symptôme observé</th><th scope="col">Cause</th><th scope="col">Correction</th></tr></thead>
+          <tbody>
+            <tr><td>Archive lancée toutes les minutes</td><td>Historique : une exécution « Réussi » par minute</td><td>Déclencheur Récurrence réglé en minutes au lieu de mois</td><td>Intervalle 1, fréquence Mois, le 1er à 6 h, fuseau Paris</td></tr>
+            <tr><td>Fichier d’archive mal nommé</td><td>Le nom du CSV contient la formule elle-même</td><td>Expression collée comme du texte au lieu de l’onglet « Expression »</td><td>Réinsérer la formule par <code>fx</code> : le nom devient <code>Badges_2026-11.csv</code></td></tr>
+            <tr><td>Alerte silencieuse</td><td>Exécutions réussies, aucun message dans le canal malgré des badges à J+24</td><td>Condition ou destination du message à vérifier</td><td>Lecture de l’exécution détaillée, puis réglage de la condition ou du canal</td></tr>
+            <tr><td>Cartes déjà remises affichées</td><td>La vue « Cartes à remettre » montre aussi les badges remis</td><td>Filtre de vue absent</td><td>Filtre « Remis le est vide »</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="grand-visuel">
+        <img src="assets/images/suivi-badges-reel-flux-archive-minute.jpg" width="999" height="695" alt="Historique du flux Archive mensuelle : exécutions à 9 h 35, 9 h 36 et 9 h 37" loading="lazy">
+        <figcaption>La preuve de l’anomalie n° 1 : trois exécutions en trois minutes pour un flux censé tourner une fois par mois.</figcaption>
+      </figure>
+      <figure class="grand-visuel">
+        <img src="assets/images/suivi-badges-reel-archive-nom.jpg" width="999" height="320" alt="Dossier Archives badges contenant un fichier nommé Badges_formatDateTime(addDays(startOf…" loading="lazy">
+        <figcaption>L’anomalie n° 2 : le nom du fichier montre que l’expression n’a pas été évaluée.</figcaption>
+      </figure>
+      <div class="encadre-solution">
+        <h4>Ce que j’en retiens</h4>
+        <p>Un flux planifié se teste aussi sur sa planification et sur ses sorties, pas seulement sur le statut « Réussi ». Désormais, chaque mise en service est suivie d’un relevé : historique d’exécution, fichier produit, message reçu.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-competences">
+      <div class="intro-section"><p class="repere">BTS SIO</p><h2 id="titre-competences">Compétences<br>mobilisées.</h2></div>
+      <div class="tableau-defilant">
+        <table class="tableau">
+          <thead><tr><th scope="col">Compétence (bloc 1)</th><th scope="col">Mise en œuvre dans le projet</th></tr></thead>
+          <tbody>
+            <tr><td>Gérer le patrimoine informatique</td><td>Inventaire des droits disponibles, choix d’outils déjà présents dans Microsoft 365, sauvegarde des codes JSON et des formules</td></tr>
+            <tr><td>Répondre aux incidents et aux demandes d’assistance et d’évolution</td><td>Demandes de l’accueil (couleurs, emplacement, recherche), diagnostic des erreurs Power Automate, audit et plan de correction</td></tr>
+            <tr><td>Développer la présence en ligne de l’organisation</td><td>Onglets Teams, vues partagées à toute l’équipe, publication de ce projet anonymisé</td></tr>
+            <tr><td>Travailler en mode projet</td><td>Recueil du besoin, itérations courtes avec captures, réunion GO / NO GO, suivi des anomalies</td></tr>
+            <tr><td>Mettre à disposition des utilisateurs un service informatique</td><td>Mise en service dans Teams, manuel complet, retour arrière par l’historique des versions</td></tr>
+            <tr><td>Organiser son développement professionnel</td><td>Montée en compétence sur JSON SharePoint, OData et expressions Power Automate, veille et documentation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <div class="boutons navigation-projets">
       <a class="bouton bouton-principal" href="https://github.com/ilyes-hamouchti/ilyes-hamouchti.github.io/tree/main/assets/sources/suivi-badges">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>

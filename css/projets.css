@@ -309,3 +309,9 @@
   }
 }
 .texte-projet p + h3, section > p + h3 { margin-top: 1.6rem; }
+
+/* Galerie de captures réelles anonymisées (Suivi des badges, approfondissement). */
+.galerie-captures { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.galerie-captures figure { margin: 0; padding: .6rem; background: var(--surface); border: 1px solid var(--bordure); border-radius: 8px; }
+.galerie-captures img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.galerie-captures figcaption { margin-top: .55rem; font-size: .82rem; color: var(--texte-secondaire); }

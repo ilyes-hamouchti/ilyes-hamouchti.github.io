@@ -1,3 +1,9 @@
+# Approfondissement du projet Suivi des badges, 11 décembre 2026
+
+- Fiche `projet-suivi-badges.html` : ajout d’une chronologie détaillée, d’une galerie de six captures réelles prises dans Teams le 11/12, d’une section « Recette et incidents » (audit en production, quatre anomalies, causes et corrections) et d’un tableau des compétences BTS SIO mobilisées.
+- Captures réelles recadrées (barre latérale Teams, en-tête et photo de profil retirés) et pixellisées : noms, prénoms, initiales, nom de la liste, auteurs des fichiers. Aucun compteur réel de la liste n’est publié. Images ré-encodées sans métadonnées.
+- Page ouverte dans Chromium à 375 et 1440 pixels : aucune erreur console, aucune image manquante, aucun débordement horizontal.
+
 # Vérifications du projet Power BI et de la démo des badges, 8 décembre 2026
 
 - Nouvelle fiche `projet-powerbi-sites.html` (carte 06 sur l’accueil, entrée dans `sitemap.xml`, image de partage `og-powerbi-sites.jpg`) ; chaîne « Projet suivant » : badges → Power BI → Simmu-Impôt. Liens vers les deux projets ajoutés dans la carte de l’alternance.
